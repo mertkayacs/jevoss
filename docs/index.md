@@ -27,3 +27,7 @@ jevoss --endpoint http://127.0.0.1:8000 probe typed-decisions --limit 100
 A decision model returns a probability for every option. Software then acts on those numbers: route a ticket, block a post, stop an agent. If the probabilities are off, the automation is off. TypeSafe's own documentation lists places where Jev 1.13 struggles (counting, dates, negated questions, hostile text inside the state, long irrelevant context). JevOss turns each of those into a measurement you can run against any model in a few minutes.
 
 If JevOss helps you, a star on [GitHub](https://github.com/mertkayacs/jevoss) helps others find it.
+
+<a href="https://eschatialabs.com/"><img src="assets/eschatia-labs.png" width="160" alt="Eschatia Labs"></a>
+
+[An Eschatia Labs project](https://eschatialabs.com/). [Built by Mert Kaya](https://mertkayacs.com).
