@@ -1,3 +1,7 @@
+---
+description: Measured probe and held-out results compare JevAlt models with Kev-4B, Laya, Intern-Decision-4B, and published Jev 1.13 findings.
+---
+
 # Measured problems
 
 Small decision models share a set of weak spots. JevOss measures them with probes on 100 typed-decisions items and with held-out rows that each test one weakness, through the same client for every model: the start checkpoint (Intern-Decision-4B), Kev-4B (r10), Laya (0.3.22) and the three JevAlt models, each as shipped.

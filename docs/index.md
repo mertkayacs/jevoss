@@ -1,3 +1,7 @@
+---
+description: JevOss evaluates Jev-compatible decision models for accuracy, probability calibration, stability, and known behavioral weaknesses.
+---
+
 # JevOss
 
 JevOss tests decision models that speak TypeSafe's `/v1/systemone` API. Point it at an endpoint and it tells you how often the model is right, how honest its probabilities are, and which of Jev's known weak spots it shares.

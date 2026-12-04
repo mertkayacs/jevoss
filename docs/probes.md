@@ -1,3 +1,7 @@
+---
+description: JevOss probes measure changes caused by option order, injected instructions, irrelevant context, question form, and repeated requests.
+---
+
 # Probes
 
 A probe changes a request in a way that should not change the answer, sends both versions, and measures the difference. Every probe works on any suite.

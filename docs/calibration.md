@@ -1,3 +1,7 @@
+---
+description: Fit temperature scaling and conformal prediction thresholds, then interpret accuracy, calibration, coverage, and ranking metrics.
+---
+
 # Calibration
 
 A model is calibrated when its 0.8 answers are right about 80% of the time. Most models are close but not exact, and the gap depends on the domain and the language. JevOss fits two fixes on held-out data you trust.

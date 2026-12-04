@@ -1,3 +1,7 @@
+---
+description: Run example JevOss requests for support routing, moderation, agent tool gating, judging, invoices, security triage, and NPC decisions.
+---
+
 # Recipes
 
 Each recipe is one decision request, stored as a JSON file in the [`recipes/`](https://github.com/mertkayacs/jevoss/tree/main/recipes) directory. Run it with the CLI, or open it in the [playground](https://jevoss.mertkayacs.com/playground/) and change it.
