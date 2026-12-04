@@ -29,6 +29,9 @@ markdown_extensions:
   - pymdownx.superfences
   - pymdownx.tabbed: {alternate_style: true}
   - toc: {permalink: true}
+exclude_docs: |
+  assets/readme/CREDITS.md
+  brand/README.md
 nav:
   - Overview: index.md
   - Probes: probes.md
