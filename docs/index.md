@@ -32,6 +32,6 @@ A decision model returns a probability for every option. Software then acts on t
 
 If JevOss helps you, a star on [GitHub](https://github.com/mertkayacs/jevoss) helps others find it.
 
-<a href="https://eschatialabs.com/"><img src="assets/eschatia-labs.png" width="160" alt="Eschatia Labs"></a>
+<a href="https://eschatialabs.com/"><img src="assets/eschatia-labs.png" width="600" height="600" style="width: 160px; height: auto;" alt="Eschatia Labs"></a>
 
 [An Eschatia Labs project](https://eschatialabs.com/). [Built by Mert Kaya](https://mertkayacs.com).
