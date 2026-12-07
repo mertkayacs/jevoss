@@ -38,6 +38,10 @@
 
 JevOss is an open-source evaluation toolkit for decision models that speak TypeSafe's Jev API. Point it at any `/v1/systemone` server to score accuracy and calibration on 16 suites, run five probes that change a request in ways that should leave the answer alone, fit temperatures and conformal sets on your own labelled data, and compare two recorded runs with paired bootstrap intervals. The core uses only the Python standard library, and 12 ready recipes cover jobs from support routing to agent tool gating.
 
+<p align="center">
+  <a href="https://github.com/mertkayacs/jevoss/graphs/contributors"><img src="https://contrib.rocks/image?repo=mertkayacs/jevoss" alt="Avatars of the people who contributed to JevOss"></a>
+</p>
+
 ---
 
 ## Why JevOss
