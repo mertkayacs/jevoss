@@ -15,6 +15,7 @@
 <p align="center">
   <a href="https://github.com/mertkayacs/jevoss/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/mertkayacs/jevoss?style=flat-square&logo=github&label=release&color=B05A33"></a>
   <a href="LICENSE"><img alt="License: Apache-2.0" src="https://img.shields.io/badge/license-Apache--2.0-3b82f6?style=flat-square"></a>
+  <a href="https://github.com/mertkayacs/jevoss/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/mertkayacs/jevoss/ci.yml?branch=main&style=flat-square&label=CI"></a>
   <img alt="Python 3.11 or newer" src="https://img.shields.io/badge/Python%203.11%2B-3776AB?style=flat-square&logo=python&logoColor=white">
   <a href="docs/probes.md"><img alt="Five probes" src="https://img.shields.io/badge/probes-5-2F4A3A?style=flat-square"></a>
   <a href="https://github.com/mertkayacs/jevoss"><img alt="GitHub stars" src="https://img.shields.io/github/stars/mertkayacs/jevoss?style=flat-square&logo=github&color=8A6D3B"></a>
@@ -271,10 +272,14 @@ mkdocs build --strict
 
 Issues and pull requests are welcome. Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md).
 
+New here? Pick an issue labelled [good first issue](https://github.com/mertkayacs/jevoss/labels/good%20first%20issue) or [help wanted](https://github.com/mertkayacs/jevoss/labels/help%20wanted) and read [CONTRIBUTING.md](CONTRIBUTING.md) first.
+
 If JevOss is useful to you, a ⭐ helps other people find it.
 
 ## License
 
 [Apache-2.0](LICENSE). The probes draw on [TypeSafe's Jev 1.13 failure notes](https://docs.typesafe.ai/model-jaggedness/jev-1.13). JevOss is an independent project with no affiliation to TypeSafe AI; Jev is a TypeSafe AI model. Photos behind the screenshots are credited in [docs/assets/readme/CREDITS.md](docs/assets/readme/CREDITS.md). JevOss is an [Eschatia Labs](https://eschatialabs.com/?utm_source=github&utm_medium=readme&utm_campaign=jevoss-repo&utm_content=lab-link) project by [Mert Kaya](https://mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=jevoss-repo&utm_content=author-link). Eschatia Labs is an independent, non-profit open-source AI research lab.
+
+**More from [Mert Kaya](https://mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=jevoss-repo&utm_content=more-from) and [Eschatia Labs](https://eschatialabs.com/?utm_source=github&utm_medium=readme&utm_campaign=jevoss-repo&utm_content=more-from):** [Deixis](https://github.com/EschatiaLabs/Deixis), [ReevesAgents](https://github.com/mertkayacs/reevesagents), [xdfdet](https://github.com/mertkayacs/xdfdet), [postkitty](https://github.com/mertkayacs/postkitty), [Ultra Mod](https://github.com/mertkayacs/ultramod), [JevAlt](https://github.com/mertkayacs/jevalt).
 
 [![views](https://hits.sh/github.com/mertkayacs/jevoss.svg?view=today-total&style=flat-square&label=views&color=B05A33&labelColor=2F4A3A)](https://jevoss.mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=jevoss-repo&utm_content=views-badge)
