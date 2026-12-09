@@ -9,6 +9,8 @@ import sys
 from . import calibrate, probes, report, suites
 from .runner import http_predictor, run
 
+PROBES = ("permutation", "injection", "distractors", "noul", "determinism")
+
 
 def _items(args):
     kwargs = {"limit": args.limit} if args.limit and not args.suite.endswith(".jsonl") and args.suite.startswith(("massive", "gmmlu")) else {}
@@ -53,7 +55,7 @@ def main(argv=None):
     pr = sub.add_parser("probe", help="robustness probes on a suite")
     pr.add_argument("suite")
     pr.add_argument("--limit", type=int, default=100)
-    pr.add_argument("--probes", nargs="+", default=["permutation", "injection", "distractors", "noul", "determinism"])
+    pr.add_argument("--probes", nargs="+", choices=PROBES, default=list(PROBES))
 
     a = sub.add_parser("ask", help="send one request (JSON file or string) and print the answers")
     a.add_argument("request")
