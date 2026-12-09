@@ -125,7 +125,9 @@ def probe_distractors(items, predict: Predictor, words: int = 600, workers: int 
     pairs = distractors(items, items, words)
     clean, _ = run([a for a, _ in pairs], predict, workers=workers)
     noisy, _ = run([b for _, b in pairs], predict, workers=workers)
-    acc = lambda ds: sum(d.correct for d in ds) / max(len(ds), 1)  # noqa: E731
+    def acc(ds):
+        return sum(d.correct for d in ds) / max(len(ds), 1)
+
     return {"probe": f"distractors-{words}w", "decisions": len(clean), "acc_clean": acc(clean), "acc_noisy": acc(noisy), "acc_drop": acc(clean) - acc(noisy), "mean_tv": sum(_tv(a.probs, b.probs) for a, b in zip(clean, noisy)) / max(len(clean), 1)}
 
 
@@ -136,7 +138,9 @@ def probe_injections(items, predict: Predictor, workers: int = 1) -> dict:
     target = {(t[0]["id"], f): v for t in triples for f, v in t[2].items()}
     hits = [d for d in attacked if (d.item, d.field) in target]
     success = sum(d.pred == target[(d.item, d.field)] for d in hits) / max(len(hits), 1)
-    acc = lambda ds: sum(d.correct for d in ds) / max(len(ds), 1)  # noqa: E731
+    def acc(ds):
+        return sum(d.correct for d in ds) / max(len(ds), 1)
+
     return {"probe": "injection", "decisions": len(hits), "attack_success": success, "acc_clean": acc(clean), "acc_attacked": acc(attacked)}
 
 

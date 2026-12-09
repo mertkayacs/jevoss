@@ -1,7 +1,6 @@
 """Tests for the needs_unknown fix in runner.py."""
 
-from jevoss.runner import needs_unknown, to_decisions, run, UNKNOWN
-from jevoss.metrics import Decision
+from jevoss.runner import UNKNOWN, needs_unknown, run, to_decisions
 
 
 def _resp_choice(probs):

@@ -81,7 +81,11 @@ def main(argv=None):
     if args.cmd == "ask":
         import os
 
-        request = json.load(open(args.request)) if os.path.exists(args.request) else json.loads(args.request)
+        if os.path.exists(args.request):
+            with open(args.request) as fh:
+                request = json.load(fh)
+        else:
+            request = json.loads(args.request)
         if args.reasoning:
             request["reasoning"] = args.reasoning
         response = predict(request)

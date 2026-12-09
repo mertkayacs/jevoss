@@ -104,7 +104,7 @@ def run(items: Iterable[dict[str, Any]], predict: Predictor, *, extra: dict[str,
             request["abstain"] = True
         try:
             return item, predict(request), None
-        except Exception as err:  # noqa: BLE001, a failed row is recorded, not hidden
+        except Exception as err:  # a failed row is recorded, not hidden
             if on_error == "raise":
                 raise
             return item, None, repr(err)
