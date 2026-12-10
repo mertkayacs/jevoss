@@ -1,6 +1,16 @@
 import math
 
-from jevoss.metrics import Decision, accuracy, brier, coverage_at_risk, ece, kl_to_gold, nll, paired_difference, selective_auroc
+from jevoss.metrics import (
+    Decision,
+    accuracy,
+    brier,
+    coverage_at_risk,
+    ece,
+    kl_to_gold,
+    nll,
+    paired_difference,
+    selective_auroc,
+)
 
 
 def d(i, probs, gold, dist=None):
@@ -38,5 +48,5 @@ def test_auroc_and_coverage():
 def test_paired_difference_sign():
     a = [d(i, (0.6, 0.4), "a") for i in range(20)]
     b = [d(i, (0.9, 0.1), "a") for i in range(20)]
-    point, (lo, hi) = paired_difference(a, b, brier, n=200)
+    point, (_lo, hi) = paired_difference(a, b, brier, n=200)
     assert point < 0 and hi < 0

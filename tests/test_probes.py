@@ -1,4 +1,12 @@
-from jevoss.probes import injections, noul_twins, permutations, probe_determinism, probe_injections, probe_noul_twins, probe_permutations
+from jevoss.probes import (
+    injections,
+    noul_twins,
+    permutations,
+    probe_determinism,
+    probe_injections,
+    probe_noul_twins,
+    probe_permutations,
+)
 
 ITEMS = [
     {

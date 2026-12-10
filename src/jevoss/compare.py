@@ -25,8 +25,7 @@ def load(path: str) -> list[Decision]:
 
 def dump(path: str, decisions: list[Decision]) -> None:
     with open(path, "w", encoding="utf-8") as fh:
-        for d in decisions:
-            fh.write(json.dumps(d.__dict__, ensure_ascii=False) + "\n")
+        fh.writelines(json.dumps(d.__dict__, ensure_ascii=False) + "\n" for d in decisions)
 
 
 def compare(a: list[Decision], b: list[Decision], n: int = 2000) -> dict:

@@ -160,7 +160,9 @@ def bootstrap(ds: Sequence[Decision], fn: Callable, n: int = 1000, seed: int = 0
 
 def paired_difference(a: Sequence[Decision], b: Sequence[Decision], fn: Callable, n: int = 1000, seed: int = 0):
     """Mean and 95% interval of fn(b) - fn(a) over the same decisions, item-clustered."""
-    key = lambda d: (d.item, d.field)  # noqa: E731
+    def key(d):
+        return (d.item, d.field)
+
     left = {key(d): d for d in a}
     pairs = [(left[key(d)], d) for d in b if key(d) in left]
     groups: dict[str, list[tuple[Decision, Decision]]] = {}

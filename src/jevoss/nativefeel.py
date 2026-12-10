@@ -53,7 +53,7 @@ def rate(texts: list[str], lang: str, *, base_url: str, model: str, key_env: str
         body = {"model": model, "temperature": 0, "messages": [{"role": "system", "content": RUBRIC[lang]}, {"role": "user", "content": text}], **(extra or {})}
         req = urllib.request.Request(base_url.rstrip("/") + "/chat/completions", data=json.dumps(body).encode(), headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json", "User-Agent": "curl/8.5.0"})
         content = json.load(urllib.request.urlopen(req, timeout=120))["choices"][0]["message"]["content"]
-        match = re.search(r"\{.*\}", content, re.S)
+        match = re.search(r"\{.*\}", content, re.DOTALL)
         try:
             parsed = json.loads(match.group(0)) if match else {}
             scores.append(int(parsed["score"]))

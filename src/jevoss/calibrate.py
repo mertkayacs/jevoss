@@ -120,7 +120,9 @@ def fit_auto_threshold(off: Sequence[Decision], on: Sequence[Decision], keep_gai
     whose accuracy gain reaches `keep_gain` of the best achievable gain; report the cost
     (share of decisions that would reason) next to it.
     """
-    key = lambda d: (d.item, d.field)  # noqa: E731
+    def key(d):
+        return (d.item, d.field)
+
     think = {key(d): d for d in on}
     out = {}
     for kind in sorted({d.kind for d in off}):
