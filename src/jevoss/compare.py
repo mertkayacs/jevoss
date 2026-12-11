@@ -30,9 +30,12 @@ def dump(path: str, decisions: list[Decision]) -> None:
 
 def compare(a: list[Decision], b: list[Decision], n: int = 2000) -> dict:
     """Difference b - a for each metric (negative Brier/NLL/ECE = b is better)."""
-    out = {}
+    paired = len({(d.item, d.field) for d in a} & {(d.item, d.field) for d in b})
+    if paired == 0:
+        raise ValueError("The two files share no decisions in common (no matching (item, field) pairs).")
+        out = {}
     for name, fn in (("accuracy", accuracy), ("brier", brier), ("nll", nll), ("ece", ece)):
         point, (lo, hi) = paired_difference(a, b, fn, n=n)
         out[name] = {"diff": round(point, 4), "ci95": [round(lo, 4), round(hi, 4)], "significant": lo > 0 or hi < 0}
-    out["paired_decisions"] = len({(d.item, d.field) for d in a} & {(d.item, d.field) for d in b})
+    out["paired_decisions"] = paired
     return out
