@@ -72,6 +72,11 @@ def main(argv=None):
     c.add_argument("--out", default="calibration.json")
 
     args = parser.parse_args(argv)
+    if hasattr(args, "suite") and not args.suite.endswith(".jsonl"):
+        registered = suites.registry()
+        if args.suite not in registered:
+            choices = ", ".join(sorted(registered))
+            parser.error(f"unknown suite {args.suite!r}; choose one of: {choices}, or a .jsonl path")
     if args.cmd == "compare":
         from .compare import compare, load
 
