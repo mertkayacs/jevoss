@@ -1,6 +1,6 @@
 [project]
 name = "jevoss"
-version = "0.1.0"
+version = "0.1.1"
 description = "Open playground to test and improve Jev-type decision models: suites, calibration, consistency probes and recipes for any /v1/systemone endpoint."
 readme = "README.md"
 license = "Apache-2.0"

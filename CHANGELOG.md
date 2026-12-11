@@ -1,0 +1,31 @@
+# Changelog
+
+## [0.1.1](https://github.com/mertkayacs/jevoss/compare/v0.1.0...v0.1.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **cli:** reject unknown probe names at parse time ([#13](https://github.com/mertkayacs/jevoss/issues/13)) ([b9759b9](https://github.com/mertkayacs/jevoss/commit/b9759b92c8cc504d10b1d967fc3ce5caa8d11dcf))
+
+
+### Documentation
+
+* add contributor guide and issue forms ([776bc49](https://github.com/mertkayacs/jevoss/commit/776bc49b610a1617aaf9e07a63a21f2393b0dc47))
+* add the Google Search Console verification file ([23fd240](https://github.com/mertkayacs/jevoss/commit/23fd240ee084edcf1d9609008506d9528b41385f))
+* **brand:** add the logo kit ([e72fbe5](https://github.com/mertkayacs/jevoss/commit/e72fbe56030e3a4fe5cba1ea1b121b99c7689941))
+* **brand:** use the new JevOss logo kit ([e95ec25](https://github.com/mertkayacs/jevoss/commit/e95ec2504c36dc4202fbf6d377096fe579ad3895))
+* **contributing:** explain how to claim an issue ([#20](https://github.com/mertkayacs/jevoss/issues/20)) ([6ede9c5](https://github.com/mertkayacs/jevoss/commit/6ede9c5be2a25725f87cf3e6291a7b8f00c89470))
+* plainer README for first-time visitors ([8abfd24](https://github.com/mertkayacs/jevoss/commit/8abfd24c4562ab2501f041af8663226dbf6149ed))
+* **readme:** add CI badge, good first issue pointer and cross-links ([cfd1eee](https://github.com/mertkayacs/jevoss/commit/cfd1eee64777daf7959fff7264439107525ce991))
+* **readme:** add open source banner ([d1bf23c](https://github.com/mertkayacs/jevoss/commit/d1bf23cb12f200ce55aa235dda21914645991068))
+* **readme:** bring back the probe chart and the Emberwick still, add the Eschatia Labs mark ([bb5654b](https://github.com/mertkayacs/jevoss/commit/bb5654b82706b3e08bbe88850655f2b08014b9c4))
+* **readme:** plain wording, restore details ([5f62aa1](https://github.com/mertkayacs/jevoss/commit/5f62aa1bb416deb67dc77f46adb3f476c2a996c4))
+* **readme:** rebuild the readme in the new format ([065f708](https://github.com/mertkayacs/jevoss/commit/065f7082709dea301d78ef16cf18bcacc65971ed))
+* **readme:** sharpen description, add faq and citation ([ef074ac](https://github.com/mertkayacs/jevoss/commit/ef074ac3055ecfd420d5e86aba58df6824ddd4fc))
+* **readme:** show contributor avatars under the intro ([04e294c](https://github.com/mertkayacs/jevoss/commit/04e294c5ea5c643e5f56a2c5f492533d5578b24c))
+* **readme:** show the lab mark in its dark-ground version on dark themes ([ba89de6](https://github.com/mertkayacs/jevoss/commit/ba89de6aa8bf437adc5f8605963d1d4d6de9e814))
+* **security:** add a security policy ([440c4b3](https://github.com/mertkayacs/jevoss/commit/440c4b33d19e84bd10f618283cb4fae7bd13b98c))
+* **site:** add page social metadata ([0c1e91e](https://github.com/mertkayacs/jevoss/commit/0c1e91e0d1894e27ec82c225b9e3cd2a1ace1a22))
+* **site:** exclude non-documentation pages ([615f7be](https://github.com/mertkayacs/jevoss/commit/615f7be1088dfee5182bde21cee0958221f2925d))
+* **site:** link Eschatia Labs from overview ([7942a8b](https://github.com/mertkayacs/jevoss/commit/7942a8baa3d2c64d64b9b19834530ebcd39ed7b7))
+* **site:** set image dimensions ([0948022](https://github.com/mertkayacs/jevoss/commit/09480228e33bbb8a450b889beb181fed31058e86))
