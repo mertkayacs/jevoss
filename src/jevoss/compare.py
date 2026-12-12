@@ -33,7 +33,7 @@ def compare(a: list[Decision], b: list[Decision], n: int = 2000) -> dict:
     paired = len({(d.item, d.field) for d in a} & {(d.item, d.field) for d in b})
     if paired == 0:
         raise ValueError("The two files share no decisions in common (no matching (item, field) pairs).")
-        out = {}
+    out = {}
     for name, fn in (("accuracy", accuracy), ("brier", brier), ("nll", nll), ("ece", ece)):
         point, (lo, hi) = paired_difference(a, b, fn, n=n)
         out[name] = {"diff": round(point, 4), "ci95": [round(lo, 4), round(hi, 4)], "significant": lo > 0 or hi < 0}
