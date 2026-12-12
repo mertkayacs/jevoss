@@ -75,7 +75,11 @@ def main(argv=None):
     if args.cmd == "compare":
         from .compare import compare, load
 
-        print(json.dumps(compare(load(args.a), load(args.b)), indent=2))
+        try:
+            print(json.dumps(compare(load(args.a), load(args.b)), indent=2))
+        except ValueError as exc:
+            print(f"jevoss: {exc}", file=sys.stderr)
+            sys.exit(2)
         return
     predict = http_predictor(args.endpoint, model=args.model, api_key=args.api_key)
     if args.cmd == "ask":
