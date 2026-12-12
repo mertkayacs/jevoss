@@ -56,6 +56,7 @@ def main(argv=None):
     pr.add_argument("suite")
     pr.add_argument("--limit", type=int, default=100)
     pr.add_argument("--probes", nargs="+", choices=PROBES, default=list(PROBES))
+    pr.add_argument("--out", default="", help="also write the results as one JSON array to this file")
 
     a = sub.add_parser("ask", help="send one request (JSON file or string) and print the answers")
     a.add_argument("request")
@@ -108,8 +109,12 @@ def main(argv=None):
             "noul": lambda: probes.probe_noul_twins(items, predict),
             "determinism": lambda: probes.probe_determinism(items[:20], predict),
         }
+        results = []
         for name in args.probes:
-            print(json.dumps(fns[name](), ensure_ascii=False))
+            results.append(fns[name]())
+            print(json.dumps(results[-1], ensure_ascii=False))
+        if args.out:
+            report.dump(args.out, results)
     else:
         decisions, _ = run(items, predict, workers=args.workers)
         cal = calibrate.fit(decisions)

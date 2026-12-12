@@ -110,7 +110,7 @@ An average score can hide a model that follows a planted instruction or answers 
 **Commands**
 
 - `jevoss eval <suite>` scores accuracy and calibration, with `--limit`, `--reasoning off|on|auto` and `--out`.
-- `jevoss probe <suite>` runs the five probes on 100 items by default; `--probes` picks a subset.
+- `jevoss probe <suite>` runs the five probes on 100 items by default; `--probes` picks a subset and `--out` also saves the results as one JSON array.
 - `jevoss calibrate <suite>` fits temperatures and conformal thresholds and writes `calibration.json`.
 - `jevoss compare a b` gives the paired difference of two decision files, b minus a, with 95% intervals.
 - `jevoss ask <request>` sends one request and prints each option as a bar with its probability; `--json` prints the raw reply.
