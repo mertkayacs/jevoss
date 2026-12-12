@@ -10,6 +10,8 @@ A probe changes a request in a way that should not change the answer, sends both
 jevoss --endpoint http://127.0.0.1:8000 probe typed-decisions --limit 100 --probes permutation injection
 ```
 
+Each probe prints one JSON object per line. Add `--out probes.json` to also write the results to a file as one JSON array, in the order given to `--probes`. The file is UTF-8 and keeps non-ASCII text as is.
+
 ## Option order
 
 Choice options are shuffled. Keys stay the same, so a model that reads the options should give the same distribution.
