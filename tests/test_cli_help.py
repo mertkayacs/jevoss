@@ -1,5 +1,6 @@
 import pytest
 
+from jevoss import suites
 from jevoss.cli import main
 
 
@@ -27,4 +28,17 @@ def test_probe_rejects_unknown_probe(capsys):
     err = capsys.readouterr().err
     assert "permutaton" in err
     for valid in ("permutation", "injection", "distractors", "noul", "determinism"):
+        assert valid in err
+
+
+@pytest.mark.parametrize("command", ["eval", "probe", "calibrate"])
+def test_suite_commands_reject_unknown_suite(command, capsys):
+    with pytest.raises(SystemExit) as exc:
+        main([command, "typd-decisions"])
+
+    assert exc.value.code == 2
+    err = capsys.readouterr().err
+    assert "typd-decisions" in err
+    assert "Traceback" not in err
+    for valid in suites.registry():
         assert valid in err
