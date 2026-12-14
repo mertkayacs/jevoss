@@ -33,6 +33,7 @@ markdown_extensions:
 exclude_docs: |
   assets/readme/CREDITS.md
   brand/README.md
+hooks: [hooks/new_tab.py]
 nav:
   - Overview: index.md
   - Probes: probes.md
