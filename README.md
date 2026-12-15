@@ -55,6 +55,14 @@ JevOss is an open-source evaluation toolkit for decision models that speak TypeS
 
 ---
 
+## Sponsors
+
+Want to support us? For sponsorship inquiries: **[founders@eschatialabs.com](mailto:founders@eschatialabs.com?subject=Sponsorship%20inquiry%3A%20JevOss)**
+
+We need your support to share this work with the world. We also accept GPU sponsorships.
+
+<a href="mailto:founders@eschatialabs.com?subject=Sponsorship%20inquiry%3A%20JevOss"><img src="https://raw.githubusercontent.com/EschatiaLabs/.github/main/assets/sponsor/your-logo-en.svg" alt="Your logo here" width="240" height="80"></a>
+
 ## Why JevOss
 
 An average score can hide a model that follows a planted instruction or answers a reworded question differently, so JevOss measures those cases one by one.
@@ -295,3 +303,7 @@ If JevOss is useful to you, a ⭐ helps other people find it.
 **More from [Mert Kaya](https://mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=jevoss-repo&utm_content=more-from) and [Eschatia Labs](https://eschatialabs.com/?utm_source=github&utm_medium=readme&utm_campaign=jevoss-repo&utm_content=more-from):** [Deixis](https://github.com/EschatiaLabs/Deixis), [ReevesAgents](https://github.com/mertkayacs/reevesagents), [xdfdet](https://github.com/mertkayacs/xdfdet), [postkitty](https://github.com/mertkayacs/postkitty), [Ultra Mod](https://github.com/mertkayacs/ultramod), [JevAlt](https://github.com/mertkayacs/jevalt).
 
 [![views](https://hits.sh/github.com/mertkayacs/jevoss.svg?view=today-total&style=flat-square&label=views&color=B05A33&labelColor=2F4A3A)](https://jevoss.mertkayacs.com/?utm_source=github&utm_medium=readme&utm_campaign=jevoss-repo&utm_content=views-badge)
+
+---
+
+<sub>Like this project? [Become a sponsor](mailto:founders@eschatialabs.com?subject=Sponsorship%20inquiry%3A%20JevOss) and see your company or product here.</sub>
