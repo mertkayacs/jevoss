@@ -19,7 +19,16 @@
   <img alt="Python 3.11 or newer" src="https://img.shields.io/badge/Python%203.11%2B-3776AB?style=flat-square&logo=python&logoColor=white">
   <a href="docs/probes.md"><img alt="Five probes" src="https://img.shields.io/badge/probes-5-2F4A3A?style=flat-square"></a>
   <a href="https://github.com/mertkayacs/jevoss"><img alt="GitHub stars" src="https://img.shields.io/github/stars/mertkayacs/jevoss?style=flat-square&logo=github&color=8A6D3B"></a>
-  <a href="https://github.com/EschatiaLabs/reach-totals"><img alt="JevAlt and JevOss downloads across all platforms" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FEschatiaLabs%2Freach-totals%2Fmain%2Ftotals.json&query=%24.projects.jevalt.downloads&label=downloads&style=flat-square&color=8A6D3B"></a>
+</p>
+
+<p align="center">
+  <a href="https://huggingface.co/collections/mertkayacs/jevalt-6abde16559675245349acea0"><img alt="JevAlt and JevOss downloads across all platforms" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmertkayacs%2Fmertkayacs%2Fdata%2Ftotals.json&query=%24.projects.jevalt.downloads&label=downloads&style=flat-square&color=8A6D3B"></a>
+  <a href="https://huggingface.co/collections/mertkayacs/jevalt-6abde16559675245349acea0"><img alt="JevAlt and JevOss downloads on Hugging Face" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmertkayacs%2Fmertkayacs%2Fdata%2Ftotals.json&query=%24.projects.jevalt.byPlatform.huggingFace&label=Hugging%20Face&style=flat-square&color=8A6D3B&logo=huggingface&logoColor=white"></a>
+  <a href="https://huggingface.co/models?other=base_model:quantized:eschatialabs/Deem-4B"><img alt="JevAlt and JevOss downloads of community quantizations on Hugging Face" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmertkayacs%2Fmertkayacs%2Fdata%2Ftotals.json&query=%24.projects.jevalt.byPlatform.community&label=community%20quantizations&style=flat-square&color=8A6D3B"></a>
+  <a href="https://github.com/mertkayacs/jevoss/releases"><img alt="JevAlt and JevOss downloads from GitHub releases" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmertkayacs%2Fmertkayacs%2Fdata%2Ftotals.json&query=%24.projects.jevalt.byPlatform.githubReleases&label=GitHub%20releases&style=flat-square&color=8A6D3B&logo=github&logoColor=white"></a>
+  <a href="https://ollama.com/mertkayacs/deem-4b"><img alt="JevAlt and JevOss downloads on Ollama" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmertkayacs%2Fmertkayacs%2Fdata%2Ftotals.json&query=%24.projects.jevalt.byPlatform.ollama&label=Ollama&style=flat-square&color=8A6D3B&logo=ollama&logoColor=white"></a>
+  <a href="https://hub.docker.com/r/mertkayacs/deem-4b"><img alt="JevAlt and JevOss downloads on Docker Hub" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmertkayacs%2Fmertkayacs%2Fdata%2Ftotals.json&query=%24.projects.jevalt.byPlatform.dockerHub&label=Docker%20Hub&style=flat-square&color=8A6D3B&logo=docker&logoColor=white"></a>
+  <a href="https://www.modelscope.ai/models/mertkayaai/Deem-4B"><img alt="JevAlt and JevOss downloads on ModelScope" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmertkayacs%2Fmertkayacs%2Fdata%2Ftotals.json&query=%24.projects.jevalt.byPlatform.modelScope&label=ModelScope&style=flat-square&color=8A6D3B"></a>
 </p>
 
 <p align="center">
