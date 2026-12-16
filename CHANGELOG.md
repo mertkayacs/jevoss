@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.2.1](https://github.com/mertkayacs/jevoss/compare/v0.2.0...v0.2.1) (2026-12-16)
+
+
+### Documentation
+
+* **readme:** add a live downloads badge from the reach-totals feed ([#28](https://github.com/mertkayacs/jevoss/issues/28)) ([1ca9aa2](https://github.com/mertkayacs/jevoss/commit/1ca9aa27afb60cea246698869b2af7917c65cfac))
+* **readme:** add sponsorship section ([1d41c26](https://github.com/mertkayacs/jevoss/commit/1d41c2613e1d4ed824cf3c5283a887ffb71ef05e))
+* **readme:** break downloads down by platform ([#29](https://github.com/mertkayacs/jevoss/issues/29)) ([49ab7ec](https://github.com/mertkayacs/jevoss/commit/49ab7ec03c24c356857102cff216fbc1548ba1ae))
+* **readme:** describe the lab as an international lab based in Türkiye ([b06f771](https://github.com/mertkayacs/jevoss/commit/b06f771c1678f29eb62c6c740cf39608be646355))
+* **readme:** keep the downloads total next to the stars badge ([#30](https://github.com/mertkayacs/jevoss/issues/30)) ([5d5a87e](https://github.com/mertkayacs/jevoss/commit/5d5a87e6f148ccbce23a90c76a91d6f50baf6a81))
+* **readme:** say the lab is based in Türkiye ([89b32f6](https://github.com/mertkayacs/jevoss/commit/89b32f643802c488b368d47d01bff6c4fef98f60))
+* **readme:** shorten sponsorship note ([736b88c](https://github.com/mertkayacs/jevoss/commit/736b88c3670d8fed87023209120332c603e3127d))
+* **site:** open links that leave the documentation in a new tab ([#25](https://github.com/mertkayacs/jevoss/issues/25)) ([977e59c](https://github.com/mertkayacs/jevoss/commit/977e59c6a74d52cb8674dae7acd69efad5d738d3))
+
 ## [0.2.0](https://github.com/mertkayacs/jevoss/compare/v0.1.0...v0.2.0) (2026-12-13)
 
 
