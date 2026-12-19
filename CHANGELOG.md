@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.2](https://github.com/mertkayacs/jevoss/compare/v0.2.1...v0.2.2) (2026-12-19)
+
+
+### Documentation
+
+* **contributing:** welcome big pull requests ([a8308e0](https://github.com/mertkayacs/jevoss/commit/a8308e02665fbb8c91139c6a62870e03ce5f2b38))
+
 ## [0.2.1](https://github.com/mertkayacs/jevoss/compare/v0.2.0...v0.2.1) (2026-12-16)
 
 
