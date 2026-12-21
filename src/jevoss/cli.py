@@ -12,6 +12,26 @@ from .runner import http_predictor, run
 PROBES = ("permutation", "injection", "distractors", "noul", "determinism")
 
 
+def _min_group(value):
+    try:
+        size = int(value)
+    except ValueError:
+        raise argparse.ArgumentTypeError("expected a positive integer") from None
+    if size < 1:
+        raise argparse.ArgumentTypeError("expected a positive integer")
+    return size
+
+
+def _coverage(value):
+    try:
+        level = float(value)
+    except ValueError:
+        raise argparse.ArgumentTypeError("expected a number strictly between 0 and 1") from None
+    if not 0 < level < 1:
+        raise argparse.ArgumentTypeError("expected a number strictly between 0 and 1")
+    return level
+
+
 def _items(args):
     kwargs = {"limit": args.limit} if args.limit and not args.suite.endswith(".jsonl") and args.suite.startswith(("massive", "gmmlu")) else {}
     items = suites.load(args.suite, **kwargs)
@@ -71,6 +91,14 @@ def main(argv=None):
     c.add_argument("suite")
     c.add_argument("--limit", type=int, default=0)
     c.add_argument("--out", default="calibration.json")
+    c.add_argument(
+        "--min-group", type=_min_group, metavar="N",
+        help="minimum decisions per group for temperatures and conformal thresholds (default: 150)",
+    )
+    c.add_argument(
+        "--coverage", type=_coverage, action="append", metavar="LEVEL",
+        help="conformal coverage between 0 and 1, exclusive (repeatable, replaces 0.8, 0.9, 0.95)",
+    )
 
     args = parser.parse_args(argv)
     if hasattr(args, "suite") and not args.suite.endswith(".jsonl"):
@@ -126,8 +154,10 @@ def main(argv=None):
             report.dump(args.out, results)
     else:
         decisions, _ = run(items, predict, workers=args.workers)
-        cal = calibrate.fit(decisions)
-        cal["conformal"] = calibrate.fit_conformal(calibrate.apply(decisions, cal))
+        group = {} if args.min_group is None else {"min_group": args.min_group}
+        levels = {} if args.coverage is None else {"coverages": list(dict.fromkeys(args.coverage))}
+        cal = calibrate.fit(decisions, **group)
+        cal["conformal"] = calibrate.fit_conformal(calibrate.apply(decisions, cal), **group, **levels)
         report.dump(args.out, cal)
         json.dump(cal, sys.stdout, indent=2)
         print()
