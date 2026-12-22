@@ -23,6 +23,10 @@
 </p>
 
 <p align="center">
+  <a href="https://jevmade.com/e/jevoss"><img src="https://jevmade.com/badges/featured-on-jevmade.svg" alt="Featured on JevMade" height="28"></a>
+</p>
+
+<p align="center">
   <a href="https://huggingface.co/collections/mertkayacs/jevalt-6abde16559675245349acea0"><img alt="JevAlt and JevOss downloads on Hugging Face" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmertkayacs%2Fmertkayacs%2Fdata%2Ftotals.json&query=%24.projects.jevalt.byPlatform.huggingFace&label=Hugging%20Face&style=flat-square&color=8A6D3B&logo=huggingface&logoColor=white"></a>
   <a href="https://huggingface.co/models?other=base_model:quantized:eschatialabs/Deem-4B"><img alt="JevAlt and JevOss downloads of community quantizations on Hugging Face" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmertkayacs%2Fmertkayacs%2Fdata%2Ftotals.json&query=%24.projects.jevalt.byPlatform.community&label=community%20quantizations&style=flat-square&color=8A6D3B"></a>
   <a href="https://github.com/mertkayacs/jevoss/releases"><img alt="JevAlt and JevOss downloads from GitHub releases" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmertkayacs%2Fmertkayacs%2Fdata%2Ftotals.json&query=%24.projects.jevalt.byPlatform.githubReleases&label=GitHub%20releases&style=flat-square&color=8A6D3B&logo=github&logoColor=white"></a>
