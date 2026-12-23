@@ -69,10 +69,10 @@ An average score can hide a model that follows a planted instruction or answers 
 |---|---|
 | <img src="docs/assets/readme/icons/plug.svg" width="18" height="18" alt=""> **Any Jev server** | Works with anything that answers `POST /v1/systemone`: JevAlt, Kev, Laya, Intern-Decision or your own server. Pass `--endpoint` and `--api-key` for a remote one. |
 | <img src="docs/assets/readme/icons/list-checks.svg" width="18" height="18" alt=""> **Five probes** | Option order, planted instructions in English, Turkish and German, about 600 words of unrelated text, a yes/no question asked again as a two-option Choice, and five repeated sends ([probes](docs/probes.md)). |
-| <img src="docs/assets/readme/icons/gauge.svg" width="18" height="18" alt=""> **Calibration on your data** | `jevoss calibrate` fits one temperature per question type and language and conformal thresholds for 80, 90 and 95% answer sets, in the keys a JevAlt server reads ([calibration](docs/calibration.md)). |
+| <img src="docs/assets/readme/icons/gauge.svg" width="18" height="18" alt=""> **Calibration on your data** | `jevoss calibrate` fits one temperature per question type and language and conformal thresholds for 80, 90 and 95% answer sets by default, in the keys a JevAlt server reads ([calibration](docs/calibration.md)). |
 | <img src="docs/assets/readme/icons/git-compare.svg" width="18" height="18" alt=""> **Comparisons with intervals** | `jevoss compare` runs a paired bootstrap with 2,000 draws. On published TurkishMMLU decisions, Karar-4B minus Kev-4B is +7.25 accuracy points, with a 95% interval of 2.5 to 12.25. |
 | <img src="docs/assets/readme/icons/layers.svg" width="18" height="18" alt=""> **16 suites, 12 recipes** | Public and project suites from typed-decisions and JevBench to TurkishMMLU and 10kGNAD, and ready [recipe requests](recipes/) from support routing to agent tool gating. |
-| <img src="docs/assets/readme/icons/package-check.svg" width="18" height="18" alt=""> **Small and open** | Apache-2.0 and no required dependencies; the `suites` extra adds Hugging Face `datasets`. CI runs the 34 tests on Python 3.11 and 3.13. |
+| <img src="docs/assets/readme/icons/package-check.svg" width="18" height="18" alt=""> **Small and open** | Apache-2.0 and no required dependencies; the `suites` extra adds Hugging Face `datasets`. CI runs the test suite on Python 3.11 and 3.13. |
 
 ## A quick tour
 
@@ -111,7 +111,7 @@ An average score can hide a model that follows a planted instruction or answers 
     <td width="50%" valign="top">
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/calibration-dark.webp">
-        <img src="docs/assets/readme/calibration-light.webp" alt="The JevOss calibration docs: temperature per question type and language, and conformal sets with a coverage guarantee">
+        <img src="docs/assets/readme/calibration-light.webp" alt="The JevOss calibration docs: temperature per question type and language, and conformal sets with a coverage target">
       </picture>
       <h3>Calibration on your data</h3>
       Temperature scaling per question type and language, and conformal answer sets with a coverage target.
@@ -127,7 +127,7 @@ An average score can hide a model that follows a planted instruction or answers 
 
 - `jevoss eval <suite>` scores accuracy and calibration, with `--limit`, `--reasoning off|on|auto` and `--out`.
 - `jevoss probe <suite>` runs the five probes on 100 items by default; `--probes` picks a subset and `--out` also saves the results as one JSON array.
-- `jevoss calibrate <suite>` fits temperatures and conformal thresholds and writes `calibration.json`.
+- `jevoss calibrate <suite>` fits temperatures and conformal thresholds and writes `calibration.json`. Use `--min-group N` for the group size cutoff and repeat `--coverage LEVEL` for custom targets.
 - `jevoss compare a b` gives the paired difference of two decision files, b minus a, with 95% intervals.
 - `jevoss ask <request>` sends one request and prints each option as a bar with its probability; `--json` prints the raw reply.
 
@@ -141,8 +141,8 @@ An average score can hide a model that follows a planted instruction or answers 
 
 **Calibration and metrics**
 
-- One temperature per question type and language when a group has at least 150 decisions, falling back to the type and then to one global value.
-- Split conformal thresholds for answer sets at 80, 90 and 95% coverage.
+- One temperature per question type and language when a group reaches the minimum size (150 decisions by default), falling back to the type and then to one global value.
+- Split conformal thresholds for answer sets with default coverage targets of 80, 90 and 95%.
 - Accuracy, Brier score, negative log-likelihood, expected calibration error (15 equal-mass bins), KL to gold, AUROC and coverage at a 5% error rate.
 
 **Suites and recipes**
@@ -229,7 +229,7 @@ For `eval`, `probe`, `ask` and `calibrate`, yes: start one with [JevAlt](https:/
 <details>
 <summary><b>How does calibration work?</b></summary>
 
-`jevoss calibrate` scores a labelled suite through your server, fits a temperature per question type and language, and fits conformal thresholds for 80, 90 and 95% answer sets. A JevAlt server reads the resulting `calibration.json`.
+`jevoss calibrate` scores a labelled suite through your server, fits a temperature per question type and language, and fits conformal thresholds for 80, 90 and 95% answer sets by default. A JevAlt server reads the resulting `calibration.json`.
 </details>
 
 <details>
@@ -277,7 +277,7 @@ pip install -e ".[dev]"
 pytest -q
 ```
 
-CI runs the same 34 tests on Python 3.11 and 3.13. To rebuild the docs site:
+CI runs the same suite on Python 3.11 and 3.13. To rebuild the docs site:
 
 ```sh
 pip install "mkdocs-material==9.7.*"
