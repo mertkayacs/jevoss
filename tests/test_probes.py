@@ -1,3 +1,7 @@
+from threading import Barrier, get_ident
+
+import pytest
+
 from jevoss.probes import (
     injections,
     noul_twins,
@@ -60,6 +64,56 @@ def test_noul_twin_gap():
 
 def test_determinism_of_pure_function():
     assert probe_determinism(ITEMS[:2], positional, repeats=3)["max_prob_change"] == 0.0
+
+
+@pytest.mark.parametrize("workers", [1, 2])
+def test_noul_twins_use_workers_for_independent_pairs(workers):
+    start = Barrier(workers, timeout=2)
+    calls = {item["state"]: [] for item in ITEMS[:2]}
+
+    def predict(request):
+        question_type = request["questions"]["urgent"]["type"]
+        calls[request["state"]].append((question_type, get_ident()))
+        if question_type == "noul":
+            start.wait()
+        return positional(request)
+
+    assert probe_noul_twins(ITEMS[:2], predict, workers=workers) == {
+        "probe": "noul-vs-choice",
+        "pairs": 2,
+        "mean_gap": pytest.approx(0.1),
+        "max_gap": pytest.approx(0.1),
+    }
+    for pair_calls in calls.values():
+        assert [question_type for question_type, _ in pair_calls] == ["noul", "choice"]
+        assert len({thread for _, thread in pair_calls}) == 1
+
+
+@pytest.mark.parametrize("workers", [1, 2])
+def test_determinism_uses_workers_for_items_and_keeps_repeats_grouped(workers):
+    start = Barrier(workers, timeout=2)
+    calls = {item["state"]: [] for item in ITEMS[:2]}
+
+    def predict(request):
+        item_calls = calls[request["state"]]
+        item_calls.append(get_ident())
+        if len(item_calls) == 1:
+            start.wait()
+        response = positional(request)
+        if request["state"] == "ticket 0":
+            response["answers"]["urgent"]["noul"] = 0.5 if len(item_calls) == 1 else 0.75
+        return response
+
+    assert probe_determinism(ITEMS[:2], predict, repeats=3, workers=workers) == {
+        "probe": "determinism",
+        "items": 2,
+        "repeats": 3,
+        "items_with_any_change": 1,
+        "max_prob_change": 0.25,
+    }
+    for item_calls in calls.values():
+        assert len(item_calls) == 3
+        assert len(set(item_calls)) == 1
 
 
 def test_render_ask_output():

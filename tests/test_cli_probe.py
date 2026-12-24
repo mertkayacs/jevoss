@@ -14,7 +14,7 @@ def suite(tmp_path, monkeypatch):
     path.write_text(json.dumps(item, ensure_ascii=False) + "\n", encoding="utf-8")
 
     def fake(name):
-        return lambda items, predict, **kw: {"probe": name, "state": items[0]["state"]}
+        return lambda items, predict, **kw: {"probe": name, "state": items[0]["state"], **kw}
 
     monkeypatch.setattr(cli, "http_predictor", lambda *a, **kw: None)
     for fn, name in [
@@ -51,3 +51,10 @@ def test_probe_without_out_prints_one_object_per_line(suite, tmp_path, capsys, m
     lines = capsys.readouterr().out.splitlines()
     assert [json.loads(line)["probe"] for line in lines] == ["determinism", "distractors"]
     assert not (tmp_path / "probes.json").exists()
+
+
+def test_probe_forwards_global_worker_count(suite, capsys):
+    cli.main(["--workers", "3", "probe", suite, "--probes", "noul", "determinism"])
+
+    results = [json.loads(line) for line in capsys.readouterr().out.splitlines()]
+    assert [result.get("workers") for result in results] == [3, 3]
