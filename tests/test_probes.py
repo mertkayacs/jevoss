@@ -1,8 +1,10 @@
 from jevoss.probes import (
+    distractors,
     injections,
     noul_twins,
     permutations,
     probe_determinism,
+    probe_distractors,
     probe_injections,
     probe_noul_twins,
     probe_permutations,
@@ -67,3 +69,22 @@ def test_render_ask_output():
 
     text = render(positional(ITEMS[0]))
     assert "team: billing" in text and "urgent: yes 0.80" in text
+
+
+def test_distractors_without_usable_other_records():
+    item = ITEMS[0]
+    for pool in ([], [item], [item, dict(item)], [item, {**ITEMS[1], "state": "  "}]):
+        assert distractors([item], pool) == []
+    assert probe_distractors([item], positional) == {
+        "probe": "distractors-600w", "decisions": 0, "acc_clean": 0,
+        "acc_noisy": 0, "acc_drop": 0, "mean_tv": 0,
+    }
+
+
+def test_distractors_use_only_other_records():
+    for original, variant in distractors(ITEMS[:2], ITEMS[:2], words=8):
+        state = variant["state"]
+        noise = state["unrelated_before"] + state["unrelated_after"]
+        expected = next(record["state"] for record in ITEMS[:2] if record["id"] != original["id"])
+        assert noise == [expected] * 4
+        assert state["relevant_record"] == original["state"]
