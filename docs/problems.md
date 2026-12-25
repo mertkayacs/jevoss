@@ -39,7 +39,7 @@ Or run all five at once:
 jevoss probe typed-decisions --limit 100
 ```
 
-Each probe prints a JSON object with the metrics. The `--limit` flag caps the number of items. The `--probes` flag selects which probes to run; the default is all five.
+Each probe prints a JSON object with the metrics. The `--limit` flag caps the number of items. The `--probes` flag selects which probes to run; the default is all five. The distractor probe skips an item when no other record can supply noise. On a one-item suite it reports zero decisions; those zero-valued metrics do not measure model performance.
 
 Pass `--workers N` before `probe` to run independent work concurrently (the default is one worker). The Noul probe keeps each original and twin together, and the determinism probe runs each item's repeats in order.
 

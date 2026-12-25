@@ -54,7 +54,11 @@ def distractors(items: Sequence[dict], pool: Sequence[dict], words: int = 600, s
     """Wrap the state with unrelated records from other items (about `words` words)."""
     rng = random.Random(seed)
     pairs = []
+    # Keep the seeded draw order for ordinary suites, but skip impossible draws.
+    usable_ids = {row["id"] for row in pool if _state_text(row["state"]).strip()}
     for item in items:
+        if words > 0 and (not usable_ids or usable_ids == {item["id"]}):
+            continue
         noise, count = [], 0
         while count < words:
             other = rng.choice(pool)
