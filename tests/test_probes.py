@@ -142,3 +142,24 @@ def test_distractors_use_only_other_records():
         expected = next(record["state"] for record in ITEMS[:2] if record["id"] != original["id"])
         assert noise == [expected] * 4
         assert state["relevant_record"] == original["state"]
+
+
+def test_render_score_set_and_reasoning_lines():
+    from jevoss.cli import render
+
+    response = {
+        "answers": {
+            "risk": {
+                "type": "score",
+                "score": 2.0,
+                "probabilities": {"low": 0.1, "medium": 0.65, "high": 0.25},
+                "confidence": 0.5,
+                "set": ["medium", "high"],
+                "reasoning": "Two payouts failed.",
+            }
+        }
+    }
+    lines = render(response).splitlines()
+    assert lines[0] == "risk: score 2.00  confidence 0.50"
+    assert [line.split()[0] for line in lines[1:4]] == ["medium", "high", "low"]
+    assert lines[4:] == ["  set: medium, high", "  why: Two payouts failed."]
