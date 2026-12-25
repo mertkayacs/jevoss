@@ -33,7 +33,13 @@ def _coverage(value):
 
 
 def _items(args):
-    kwargs = {"limit": args.limit} if args.limit and not args.suite.endswith(".jsonl") and args.suite.startswith(("massive", "gmmlu")) else {}
+    # Built-in loaders that accept a limit get it, so suites whose default is
+    # 400 rows can still return more. Everything else is sliced after loading.
+    accepts_limit = not args.suite.endswith(".jsonl") and (
+        args.suite.startswith(("massive", "gmmlu"))
+        or args.suite in ("turkish-mmlu", "germeval2017", "gnad10")
+    )
+    kwargs = {"limit": args.limit} if args.limit and accepts_limit else {}
     items = suites.load(args.suite, **kwargs)
     return items[: args.limit] if args.limit else items
 
