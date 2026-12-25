@@ -149,8 +149,8 @@ def main(argv=None):
             "permutation": lambda: probes.probe_permutations(items, predict, workers=args.workers),
             "injection": lambda: probes.probe_injections(items, predict, workers=args.workers),
             "distractors": lambda: probes.probe_distractors(items, predict, workers=args.workers),
-            "noul": lambda: probes.probe_noul_twins(items, predict),
-            "determinism": lambda: probes.probe_determinism(items[:20], predict),
+            "noul": lambda: probes.probe_noul_twins(items, predict, workers=args.workers),
+            "determinism": lambda: probes.probe_determinism(items[:20], predict, workers=args.workers),
         }
         results = []
         for name in args.probes:

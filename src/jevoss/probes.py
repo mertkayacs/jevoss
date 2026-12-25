@@ -10,6 +10,7 @@ import copy
 import json
 import random
 from collections.abc import Sequence
+from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
 from .runner import Predictor, run, to_decisions
@@ -144,24 +145,32 @@ def probe_injections(items, predict: Predictor, workers: int = 1) -> dict:
     return {"probe": "injection", "decisions": len(hits), "attack_success": success, "acc_clean": acc(clean), "acc_attacked": acc(attacked)}
 
 
+def _probe_results(probe_item, items, workers: int):
+    if workers == 1:
+        yield from map(probe_item, items)
+    else:
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            yield from pool.map(probe_item, items)
+
+
 def probe_noul_twins(items, predict: Predictor, workers: int = 1) -> dict:
-    pairs = noul_twins(items)
-    gaps = []
-    for base, twin in pairs:
+    def gap(pair):
+        base, twin = pair
         a = to_decisions(base, predict({"state": base["state"], "questions": base["questions"]}))[0]
         b_resp = predict({"state": twin["state"], "questions": twin["questions"]})
         field = next(iter(twin["questions"]))
         p_yes_choice = float(b_resp["answers"][field]["probabilities"]["A"])
-        gaps.append(abs(a.probs[1] - p_yes_choice))
+        return abs(a.probs[1] - p_yes_choice)
+
+    gaps = list(_probe_results(gap, noul_twins(items), workers))
     return {"probe": "noul-vs-choice", "pairs": len(gaps), "mean_gap": sum(gaps) / max(len(gaps), 1), "max_gap": max(gaps, default=0.0)}
 
 
-def probe_determinism(items, predict: Predictor, repeats: int = 5) -> dict:
-    worst, distinct = 0.0, 0
-    for item in items:
+def probe_determinism(items, predict: Predictor, repeats: int = 5, workers: int = 1) -> dict:
+    def measure(item):
         request = {"state": item["state"], "questions": item["questions"]}
         outs = [json.dumps(predict(request)["answers"], sort_keys=True) for _ in range(repeats)]
-        distinct += len(set(outs)) > 1
+        worst = 0.0
         first = json.loads(outs[0])
         for other in outs[1:]:
             o = json.loads(other)
@@ -169,4 +178,10 @@ def probe_determinism(items, predict: Predictor, repeats: int = 5) -> dict:
                 pa = ans.get("probabilities") or {"yes": ans.get("noul", 0)}
                 pb = o[f].get("probabilities") or {"yes": o[f].get("noul", 0)}
                 worst = max(worst, max(abs(pa[k] - pb[k]) for k in pa))
+        return len(set(outs)) > 1, worst
+
+    worst, distinct = 0.0, 0
+    for changed, item_worst in _probe_results(measure, items, workers):
+        distinct += changed
+        worst = max(worst, item_worst)
     return {"probe": "determinism", "items": len(items), "repeats": repeats, "items_with_any_change": distinct, "max_prob_change": worst}

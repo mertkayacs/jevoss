@@ -41,6 +41,8 @@ jevoss probe typed-decisions --limit 100
 
 Each probe prints a JSON object with the metrics. The `--limit` flag caps the number of items. The `--probes` flag selects which probes to run; the default is all five.
 
+Pass `--workers N` before `probe` to run independent work concurrently (the default is one worker). The Noul probe keeps each original and twin together, and the determinism probe runs each item's repeats in order.
+
 To point at a different server, pass `--endpoint`:
 
 ```bash
