@@ -26,6 +26,7 @@ jevoss --endpoint http://127.0.0.1:8000 probe typed-decisions --limit 100
 | `jevoss probe <suite>` | Does the answer move when it should not (option order, injected text, noise)? |
 | `jevoss calibrate <suite>` | Which temperature fixes its confidence on my data, and what threshold gives 90% coverage sets? |
 | `jevoss ask recipes/support_routing.json` | What does it decide for this one request? |
+| `jevoss compare <a> <b>` | How does file B compare to file A? Reports B minus A with 95% intervals; works offline without a server. |
 
 ## Why it exists
 
