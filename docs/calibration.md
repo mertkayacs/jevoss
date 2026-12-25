@@ -1,5 +1,6 @@
 ---
 description: Fit temperature scaling and conformal prediction thresholds, then interpret accuracy, calibration, coverage, and ranking metrics.
+lastmod: 2026-12-25
 ---
 
 # Calibration

@@ -1,5 +1,6 @@
 ---
 description: Measured probe and held-out results compare JevAlt models with Kev-4B, Laya, Intern-Decision-4B, and published Jev 1.13 findings.
+lastmod: 2026-12-25
 ---
 
 # Measured problems

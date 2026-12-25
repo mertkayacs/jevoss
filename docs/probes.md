@@ -1,5 +1,6 @@
 ---
 description: JevOss probes measure changes caused by option order, injected instructions, irrelevant context, question form, and repeated requests.
+lastmod: 2026-12-25
 ---
 
 # Probes

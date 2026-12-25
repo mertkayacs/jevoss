@@ -1,5 +1,6 @@
 ---
 description: JevOss evaluates Jev-compatible decision models for accuracy, probability calibration, stability, and known behavioral weaknesses.
+lastmod: 2026-12-25
 ---
 
 # JevOss
