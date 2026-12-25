@@ -36,12 +36,13 @@ def result(ds: Sequence[Decision], *, suite: str, model: str, extra: dict | None
 
 def table(results: Sequence[dict], metrics=("accuracy", "brier", "ece", "kl_to_gold", "auroc")) -> str:
     """Markdown table, one row per (model, suite)."""
-    head = "| model | suite | n | " + " | ".join(metrics) + " |"
-    rows = [head, "|" + "---|" * (3 + len(metrics))]
+    head = "| model | suite | n | errors | " + " | ".join(metrics) + " |"
+    rows = [head, "|" + "---|" * (4 + len(metrics))]
     for r in results:
         o = r["overall"]
+        errors = r.get("errors", 0) or 0
         cells = ["-" if o.get(m) is None else f"{o[m]:.3f}" for m in metrics]
-        rows.append(f"| {r['model']} | {r['suite']} | {o['n']} | " + " | ".join(cells) + " |")
+        rows.append(f"| {r['model']} | {r['suite']} | {o['n']} | {errors} | " + " | ".join(cells) + " |")
     return "\n".join(rows)
 
 
