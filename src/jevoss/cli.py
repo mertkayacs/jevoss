@@ -132,7 +132,7 @@ def main(argv=None):
     items = _items(args)
 
     if args.cmd == "eval":
-        extra = {"reasoning": args.reasoning} if args.reasoning != "off" else None
+        extra = {"reasoning": args.reasoning}
         decisions, raw = run(items, predict, extra=extra, workers=args.workers, on_error="record")
         res = report.result(decisions, suite=args.suite, model=args.model, extra={"errors": sum(1 for r in raw if r["error"]), "reasoning": args.reasoning})
         print(report.table([res]))
