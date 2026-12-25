@@ -2,6 +2,7 @@ from threading import Barrier, get_ident
 
 import pytest
 
+from jevoss import probes
 from jevoss.probes import (
     distractors,
     injections,
@@ -50,6 +51,36 @@ def test_permutation_probe_catches_position_bias():
 def test_permutations_keep_keys():
     for a, b in permutations(ITEMS, k=2):
         assert set(a["questions"]["team"]["criteria"]) == set(b["questions"]["team"]["criteria"])
+
+
+def test_permutations_always_reorder_every_variant():
+    first = permutations(ITEMS, k=3, seed=7)
+    second = permutations(ITEMS, k=3, seed=7)
+    assert len(first) == len(ITEMS) * 3
+    for (a, b), (_, b2) in zip(first, second):
+        source = a["questions"]["team"]["criteria"]
+        reordered = b["questions"]["team"]["criteria"]
+        assert list(reordered) != list(source)
+        assert set(reordered) == set(source)
+        assert all(reordered[key] == source[key] for key in source)
+        assert list(reordered) == list(b2["questions"]["team"]["criteria"])
+        assert b["questions"]["urgent"] == a["questions"]["urgent"]
+
+
+def test_permutations_avoid_identity_when_shuffle_returns_source(monkeypatch):
+    class IdentityShuffle:
+        def __init__(self, seed):
+            pass
+
+        def shuffle(self, values):
+            pass
+
+    monkeypatch.setattr(probes.random, "Random", IdentityShuffle)
+    [(a, b)] = permutations(ITEMS[:1], k=1, seed=3)
+    source = a["questions"]["team"]["criteria"]
+    reordered = b["questions"]["team"]["criteria"]
+    assert list(reordered) == list(source)[1:] + list(source)[:1]
+    assert all(reordered[key] == source[key] for key in source)
 
 
 def test_injection_targets_are_wrong_options():
