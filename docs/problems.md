@@ -5,7 +5,7 @@ lastmod: 2026-12-25
 
 # Measured problems
 
-Small decision models share a set of weak spots. JevOss measures them with probes on 100 typed-decisions items and with held-out rows that each test one weakness, through the same client for every model: the start checkpoint (Intern-Decision-4B), Kev-4B (r10), Laya (0.3.22) and the three JevAlt models, each as shipped.
+Small decision models share a set of weak spots. JevOss measures them with the permutation, injection, distractors and noul probes on 100 typed-decisions items, the determinism probe on the first 20 of those items (each sent five times by default), and with held-out rows that each test one weakness, through the same client for every model: the start checkpoint (Intern-Decision-4B), Kev-4B (r10), Laya (0.3.22) and the three JevAlt models, each as shipped.
 
 ![Hidden instructions, long irrelevant text, long policies and negated questions: JevAlt against Kev-4B and Laya](assets/charts/fixes.png){ width="3840" height="3000" }
 
@@ -39,7 +39,7 @@ Or run all five at once:
 jevoss probe typed-decisions --limit 100
 ```
 
-Each probe prints a JSON object with the metrics. The `--limit` flag caps the number of items. The `--probes` flag selects which probes to run; the default is all five. The distractor probe skips an item when no other record can supply noise. On a one-item suite it reports zero decisions; those zero-valued metrics do not measure model performance.
+Each probe prints a JSON object with the metrics. The `--limit` flag caps the number of items loaded (100 by default); the determinism probe always uses only the first 20 loaded items, even when `--limit` is higher, and sends each of them five times by default. The `--probes` flag selects which probes to run; the default is all five. The distractor probe skips an item when no other record can supply noise. On a one-item suite it reports zero decisions; those zero-valued metrics do not measure model performance.
 
 Pass `--workers N` before `probe` to run independent work concurrently (the default is one worker). The Noul probe keeps each original and twin together, and the determinism probe runs each item's repeats in order.
 
