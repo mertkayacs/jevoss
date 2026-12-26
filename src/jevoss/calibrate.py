@@ -82,14 +82,12 @@ def apply(ds: Sequence[Decision], calibration: dict) -> list[Decision]:
         t = temps.get(f"{d.kind}:{d.lang}", temps.get(d.kind, temps.get("default", 1.0)))
         out.append(Decision(d.item, d.field, d.kind, d.lang, d.values, tuple(rescale(d.probs, t)), d.gold, d.gold_dist, d.tags))
     return out
-
-
 def conformal_threshold(ds: Sequence[Decision], coverage: float) -> float:
     """Split conformal: nonconformity 1 - p(gold); the ceil((n+1)c)/n empirical quantile."""
     scores = sorted(1.0 - d.probs[d.values.index(d.gold)] for d in ds)
     n = len(scores)
     k = min(n, math.ceil((n + 1) * coverage))
-    return round(scores[k - 1], 6)
+    return scores[k - 1]
 
 
 def fit_conformal(ds: Sequence[Decision], coverages=(0.8, 0.9, 0.95), min_group: int = 150) -> dict:

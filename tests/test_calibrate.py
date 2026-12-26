@@ -47,6 +47,21 @@ def test_conformal_sets_reach_coverage():
     assert covered >= 0.88
 
 
+def test_conformal_threshold_keeps_exact_empirical_score():
+    from jevoss.calibrate import conformal_threshold
+
+    # Build decisions where p_gold = 0.1234566, so nonconformity score is 0.8765434
+    p_gold = 0.1234566
+    p_other = (1.0 - p_gold) / 2.0
+    ds = [
+        Decision(str(i), "q", "choice", "en", ("a", "b", "c"), (p_gold, p_other, p_other), "a")
+        for i in range(9)
+    ]
+    threshold = conformal_threshold(ds, 0.9)
+    assert threshold >= 0.8765434
+    assert all(1.0 - d.probs[d.values.index(d.gold)] <= threshold for d in ds)
+
+
 def test_soft_gold_fit_does_not_sharpen():
     from jevoss.calibrate import fit_temperature
 
