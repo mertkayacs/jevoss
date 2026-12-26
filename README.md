@@ -126,7 +126,7 @@ An average score can hide a model that follows a planted instruction or answers 
 **Commands**
 
 - `jevoss eval <suite>` scores accuracy and calibration, with `--limit`, `--reasoning off|on|auto`, `--out` and `--responses-out` (one raw audit row per item as JSONL).
-- `jevoss probe <suite>` runs the five probes on 100 items by default; `--probes` picks a subset and `--out` also saves the results as one JSON array.
+- `jevoss probe <suite>` runs the permutation, injection, distractors and noul probes on up to 100 items by default (the `--limit` suite limit), while the determinism probe uses only the first 20 loaded items, each sent five times by default; `--probes` picks a subset and `--out` also saves the results as one JSON array.
 - `jevoss calibrate <suite>` fits temperatures and conformal thresholds and writes `calibration.json`. Use `--min-group N` for the group size cutoff and repeat `--coverage LEVEL` for custom targets.
 - `jevoss compare a b` gives the paired difference of two decision files, b minus a, with 95% intervals.
 - `jevoss ask <request>` sends one request and prints each option as a bar with its probability; `--json` prints the raw reply.
