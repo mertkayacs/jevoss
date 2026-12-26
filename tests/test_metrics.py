@@ -45,6 +45,13 @@ def test_auroc_and_coverage():
     assert math.isclose(coverage_at_risk(ds, 0.0), 2 / 3)
 
 
+def test_coverage_at_risk_never_splits_equal_confidence():
+    tied = [d(0, (0.8, 0.2), "a"), d(1, (0.8, 0.2), "b")]
+    for decisions in (tied, tied[::-1]):
+        assert coverage_at_risk(decisions) == 0.0
+        assert coverage_at_risk(decisions, risk=0.5) == 1.0
+
+
 def test_paired_difference_sign():
     a = [d(i, (0.6, 0.4), "a") for i in range(20)]
     b = [d(i, (0.9, 0.1), "a") for i in range(20)]

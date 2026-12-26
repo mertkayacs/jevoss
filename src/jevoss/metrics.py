@@ -9,6 +9,7 @@ import math
 import random
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
+from itertools import groupby
 
 EPS = 1e-12
 
@@ -112,13 +113,15 @@ def selective_auroc(ds: Sequence[Decision]) -> float | None:
 
 
 def coverage_at_risk(ds: Sequence[Decision], risk: float = 0.05) -> float:
-    """Largest share of decisions answerable, most confident first, with error <= risk."""
+    """Largest share answerable at one confidence threshold with error <= risk."""
     ranked = sorted(ds, key=lambda d: -d.p_max)
-    best, wrong = 0, 0
-    for k, d in enumerate(ranked, 1):
-        wrong += not d.correct
-        if wrong / k <= risk:
-            best = k
+    best, seen, wrong = 0, 0, 0
+    for _, tied in groupby(ranked, key=lambda d: d.p_max):
+        for decision in tied:
+            seen += 1
+            wrong += not decision.correct
+        if wrong / seen <= risk:
+            best = seen
     return best / len(ranked)
 
 
