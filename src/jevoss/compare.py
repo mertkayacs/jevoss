@@ -28,14 +28,14 @@ def dump(path: str, decisions: list[Decision]) -> None:
         fh.writelines(json.dumps(d.__dict__, ensure_ascii=False) + "\n" for d in decisions)
 
 
-def compare(a: list[Decision], b: list[Decision], n: int = 2000) -> dict:
+def compare(a: list[Decision], b: list[Decision], n: int = 2000, seed: int = 0) -> dict:
     """Difference b - a for each metric (negative Brier/NLL/ECE = b is better)."""
     paired = len({(d.item, d.field) for d in a} & {(d.item, d.field) for d in b})
     if paired == 0:
         raise ValueError("The two files share no decisions in common (no matching (item, field) pairs).")
-    out = {}
+    out = {"samples": n, "seed": seed}
     for name, fn in (("accuracy", accuracy), ("brier", brier), ("nll", nll), ("ece", ece)):
-        point, (lo, hi) = paired_difference(a, b, fn, n=n)
+        point, (lo, hi) = paired_difference(a, b, fn, n=n, seed=seed)
         out[name] = {"diff": round(point, 4), "ci95": [round(lo, 4), round(hi, 4)], "significant": lo > 0 or hi < 0}
     out["paired_decisions"] = paired
     return out
