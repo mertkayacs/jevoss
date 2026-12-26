@@ -22,6 +22,16 @@ def _min_group(value):
     return size
 
 
+def _timeout(value):
+    try:
+        seconds = int(value)
+    except ValueError:
+        raise argparse.ArgumentTypeError("expected a positive integer") from None
+    if seconds < 1:
+        raise argparse.ArgumentTypeError("expected a positive integer")
+    return seconds
+
+
 def _coverage(value):
     try:
         level = float(value)
@@ -71,6 +81,7 @@ def main(argv=None):
     parser.add_argument("--model", default="jev-latest")
     parser.add_argument("--api-key", default="local")
     parser.add_argument("--workers", type=int, default=1)
+    parser.add_argument("--timeout", type=_timeout, default=120, help="seconds for each HTTP attempt (default: 120)")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     e = sub.add_parser("eval", help="score a suite")
@@ -123,7 +134,7 @@ def main(argv=None):
             print(f"jevoss: {exc}", file=sys.stderr)
             sys.exit(2)
         return
-    predict = http_predictor(args.endpoint, model=args.model, api_key=args.api_key)
+    predict = http_predictor(args.endpoint, model=args.model, api_key=args.api_key, timeout=args.timeout)
     if args.cmd == "ask":
         import os
 
