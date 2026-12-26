@@ -55,8 +55,9 @@ def render(response: dict) -> str:
             probs = answer["probabilities"]
             head = f"{answer.get('choice') or 'score ' + format(answer['score'], '.2f')}  confidence {answer['confidence']:.2f}"
         lines.append(f"{name}: {head}")
+        key_width = max(18, max(map(len, probs), default=0))
         for key, p in sorted(probs.items(), key=lambda kv: -kv[1]):
-            lines.append(f"  {key[:18]:18s} {'#' * round(p * 30):30s} {p:.2f}")
+            lines.append(f"  {key:{key_width}s} {'#' * round(p * 30):30s} {p:.2f}")
         if answer.get("set"):
             lines.append(f"  set: {', '.join(answer['set'])}")
         if answer.get("reasoning"):

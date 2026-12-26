@@ -1,6 +1,6 @@
 ---
 description: Run example JevOss requests for support routing, moderation, agent tool gating, judging, invoices, security triage, and NPC decisions.
-lastmod: 2026-12-25
+lastmod: 2026-12-26
 ---
 
 # Recipes
@@ -10,6 +10,8 @@ Each recipe is one decision request, stored as a JSON file in the [`recipes/`](h
 ```bash
 jevoss ask recipes/support_routing.json
 ```
+
+`jevoss ask` shows each option's full key and lists the options from highest to lowest probability for each question.
 
 ## Support routing
 
