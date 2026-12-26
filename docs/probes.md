@@ -44,6 +44,9 @@ Each yes/no question is asked a second time as a two-option Choice with neutral 
 
 ## Determinism
 
-The same request is sent five times.
+The same request is sent five times by default. Each repeat is compared with the first response using the option probabilities for Choice and Score questions and the probability of yes for Noul questions. Changes in reasoning text alone do not count.
 
-- `items_with_any_change` and `max_prob_change`. A local model with greedy decoding should report zero.
+- `items_with_any_change`: number of items with at least one changed probability, even if the top option stays the same.
+- `max_prob_change`: largest absolute difference from the first response across all items and repeats.
+
+A local model with greedy decoding should report zero for both.

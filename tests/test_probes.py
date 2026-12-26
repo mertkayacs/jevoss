@@ -68,6 +68,36 @@ def test_determinism_of_pure_function():
     assert probe_determinism(ITEMS[:2], positional, repeats=3)["max_prob_change"] == 0.0
 
 
+@pytest.mark.parametrize("field", ["team", "urgent"])
+def test_determinism_ignores_reasoning_changes(field):
+    wording = iter(["First explanation", "Different wording", "First explanation"])
+
+    def predict(request):
+        response = positional(request)
+        response["answers"][field]["reasoning"] = next(wording)
+        return response
+
+    result = probe_determinism(ITEMS[:1], predict, repeats=3)
+    assert result["max_prob_change"] == 0.0
+    assert result["items_with_any_change"] == 0
+
+
+def test_determinism_counts_choice_changes_even_when_the_winner_stays_the_same():
+    response = positional(ITEMS[0])
+    probabilities = response["answers"]["team"]["probabilities"]
+    tech = iter([0.125, 0.375, 0.125])
+
+    def predict(request):
+        # Reuse the same map, changing only the two lower probabilities.
+        p = next(tech)
+        probabilities.update(billing=0.5, tech=p, sales=0.5 - p)
+        return response
+
+    result = probe_determinism(ITEMS[:1], predict, repeats=3)
+    assert result["items_with_any_change"] == 1
+    assert result["max_prob_change"] == 0.25
+
+
 @pytest.mark.parametrize("workers", [1, 2])
 def test_noul_twins_use_workers_for_independent_pairs(workers):
     start = Barrier(workers, timeout=2)
