@@ -1,8 +1,9 @@
-
 from __future__ import annotations
 
 import json
 from pathlib import Path
+
+import pytest
 
 from jevoss import cli, report
 
@@ -82,12 +83,6 @@ def test_report_table_defaults_missing_errors_to_zero() -> None:
     rendered = report.table([row])
     assert "| m | s | 0 | 0 |" in rendered
 
-import json
-
-import pytest
-
-from jevoss import cli
-
 STATE = "The customer asks for a refund on a broken item."
 
 
@@ -144,4 +139,3 @@ def test_eval_sends_reasoning_mode(capture, flags, expected):
 
     assert len(requests) == 1
     assert requests[0]["reasoning"] == expected
-
