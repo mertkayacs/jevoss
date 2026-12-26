@@ -1,5 +1,6 @@
 ---
 description: Run example JevOss requests for support routing, moderation, agent tool gating, judging, invoices, security triage, and NPC decisions.
+lastmod: 2026-12-25
 ---
 
 # Recipes

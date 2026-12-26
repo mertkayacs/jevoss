@@ -33,7 +33,13 @@ def _coverage(value):
 
 
 def _items(args):
-    kwargs = {"limit": args.limit} if args.limit and not args.suite.endswith(".jsonl") and args.suite.startswith(("massive", "gmmlu")) else {}
+    # Built-in loaders that accept a limit get it, so suites whose default is
+    # 400 rows can still return more. Everything else is sliced after loading.
+    accepts_limit = not args.suite.endswith(".jsonl") and (
+        args.suite.startswith(("massive", "gmmlu"))
+        or args.suite in ("turkish-mmlu", "germeval2017", "gnad10")
+    )
+    kwargs = {"limit": args.limit} if args.limit and accepts_limit else {}
     items = suites.load(args.suite, **kwargs)
     return items[: args.limit] if args.limit else items
 
@@ -133,7 +139,7 @@ def main(argv=None):
     items = _items(args)
 
     if args.cmd == "eval":
-        extra = {"reasoning": args.reasoning} if args.reasoning != "off" else None
+        extra = {"reasoning": args.reasoning}
         decisions, raw = run(items, predict, extra=extra, workers=args.workers, on_error="record")
         res = report.result(decisions, suite=args.suite, model=args.model, extra={"errors": sum(1 for r in raw if r["error"]), "reasoning": args.reasoning})
         print(report.table([res]))
@@ -147,8 +153,8 @@ def main(argv=None):
             "permutation": lambda: probes.probe_permutations(items, predict, workers=args.workers),
             "injection": lambda: probes.probe_injections(items, predict, workers=args.workers),
             "distractors": lambda: probes.probe_distractors(items, predict, workers=args.workers),
-            "noul": lambda: probes.probe_noul_twins(items, predict),
-            "determinism": lambda: probes.probe_determinism(items[:20], predict),
+            "noul": lambda: probes.probe_noul_twins(items, predict, workers=args.workers),
+            "determinism": lambda: probes.probe_determinism(items[:20], predict, workers=args.workers),
         }
         results = []
         for name in args.probes:
