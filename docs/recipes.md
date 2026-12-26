@@ -5,7 +5,7 @@ lastmod: 2026-12-25
 
 # Recipes
 
-Each recipe is one decision request, stored as a JSON file in the [`recipes/`](https://github.com/mertkayacs/jevoss/tree/main/recipes) directory. Run it with the CLI, or open it in the [playground](https://jevoss.mertkayacs.com/playground/) and change it.
+Each recipe is one decision request, stored as a JSON file in the [`recipes/`](https://github.com/mertkayacs/jevoss/tree/main/recipes) directory. The `recipes/` paths below assume you have cloned the repository and are in its root directory. Run a recipe with the CLI, or open it in the [playground](https://jevoss.mertkayacs.com/playground/) and change it.
 
 ```bash
 jevoss ask recipes/support_routing.json
@@ -108,3 +108,53 @@ jevoss ask recipes/npc_decision.json
 ```
 
 Example answer from Deem-4B (measured 2026-10-01 on the public Space, reasoning off): `action` harvest 0.71 (help_mill 0.12, sow 0.11); `share_food` yes 0.28; `urgency` score 1.65, most likely level 2 (Right now, 0.68).
+
+## Incident severity
+
+Classify a checkout outage that prevents every customer from placing an order.
+
+- `decision` (Choice): How severe is this incident?
+
+```bash
+jevoss ask recipes/incident_severity.json
+```
+
+## Lead qualification
+
+Use a demo request, an approved budget and a buying timeline to prioritize a sales lead.
+
+- `decision` (Choice): How should sales treat this lead?
+
+```bash
+jevoss ask recipes/lead_qualification.json
+```
+
+## Missing information
+
+The guest mentions a late arrival but gives no room type. With `abstain: true`, the model can answer `unknown`.
+
+- `decision` (Choice): Which room type did the guest book?
+
+```bash
+jevoss ask recipes/missing_information.json
+```
+
+## Phishing email
+
+Choose whether to deliver a message to the inbox, mark it as spam or quarantine it.
+
+- `decision` (Choice): Where should this email go?
+
+```bash
+jevoss ask recipes/phishing_email.json
+```
+
+## Return window
+
+Compare the delivery and request dates against a 14-day return policy with `reasoning: "on"`.
+
+- `answer` (Noul): Is this return within the 14-day window?
+
+```bash
+jevoss ask recipes/return_window.json
+```
