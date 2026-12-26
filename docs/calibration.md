@@ -55,4 +55,4 @@ Check the observed coverage on fresh labelled data from the same distribution. R
 | ECE | lower | gap between stated confidence and hit rate (15 equal-mass bins) |
 | KL to gold | lower | distance to a reference distribution, when the suite has one |
 | AUROC | higher | whether confidence separates right from wrong answers |
-| coverage@5% | higher | share of decisions you can automate while keeping errors under 5% |
+| coverage@5% | higher | largest share of decisions at a confidence threshold with at most 5% errors. Decisions with the same confidence are counted together. |
