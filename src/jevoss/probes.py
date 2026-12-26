@@ -175,21 +175,27 @@ def probe_noul_twins(items, predict: Predictor, workers: int = 1) -> dict:
 
 
 def probe_determinism(items, predict: Predictor, repeats: int = 5, workers: int = 1) -> dict:
+    def probabilities(answers):
+        # Snapshot each map in case the predictor reuses it across calls.
+        result = {}
+        for field, answer in answers.items():
+            probs = answer.get("probabilities") or {"yes": answer.get("noul", 0)}
+            result[field] = {str(k): v for k, v in probs.items()}
+        return result
+
     def measure(item):
         request = {"state": item["state"], "questions": item["questions"]}
-        outs = [json.dumps(predict(request)["answers"], sort_keys=True) for _ in range(repeats)]
+        outs = [probabilities(predict(request)["answers"]) for _ in range(repeats)]
         worst = 0.0
-        first = json.loads(outs[0])
+        first = outs[0]
         for other in outs[1:]:
-            o = json.loads(other)
-            for f, ans in first.items():
-                pa = ans.get("probabilities") or {"yes": ans.get("noul", 0)}
-                pb = o[f].get("probabilities") or {"yes": o[f].get("noul", 0)}
-                worst = max(worst, max(abs(pa[k] - pb[k]) for k in pa))
-        return len(set(outs)) > 1, worst
+            for field, probs in first.items():
+                for key, value in probs.items():
+                    worst = max(worst, abs(value - other[field][key]))
+        return worst
 
     worst, distinct = 0.0, 0
-    for changed, item_worst in _probe_results(measure, items, workers):
-        distinct += changed
+    for item_worst in _probe_results(measure, items, workers):
+        distinct += item_worst > 0
         worst = max(worst, item_worst)
     return {"probe": "determinism", "items": len(items), "repeats": repeats, "items_with_any_change": distinct, "max_prob_change": worst}
