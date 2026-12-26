@@ -118,6 +118,23 @@ def test_determinism_uses_workers_for_items_and_keeps_repeats_grouped(workers):
         assert len(set(item_calls)) == 1
 
 
+def test_render_keeps_full_option_keys_in_probability_order():
+    from jevoss.cli import render
+
+    primary = "customer_support_east_primary"
+    backup = "customer_support_east_backup"
+    answer = {
+        "type": "choice",
+        "choice": primary,
+        "confidence": 0.8,
+        "probabilities": {backup: 0.2, primary: 0.8},
+    }
+    _, first, second = render({"answers": {"team": answer}}).splitlines()
+    assert first.split() == [primary, "#" * 24, "0.80"]
+    assert second.split() == [backup, "#" * 6, "0.20"]
+    assert first.index("#") == second.index("#")
+
+
 def test_render_ask_output():
     from jevoss.cli import render
 
