@@ -40,9 +40,13 @@ def permutations(items: Sequence[dict], k: int = 2, seed: int = 0) -> list[tuple
             changed = False
             for q in variant["questions"].values():
                 if q["type"] == "choice" and len(q["criteria"]) >= 3:
-                    keys = list(q["criteria"])
+                    criteria = q["criteria"]
+                    original = list(criteria)
+                    keys = original.copy()
                     rng.shuffle(keys)
-                    q["criteria"] = {key: q["criteria"][key] for key in keys}
+                    if keys == original:
+                        keys = original[1:] + original[:1]
+                    q["criteria"] = {key: criteria[key] for key in keys}
                     changed = True
             if changed:
                 variant["id"] = item["id"]
