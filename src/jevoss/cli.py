@@ -12,7 +12,7 @@ from .runner import http_predictor, run
 PROBES = ("permutation", "injection", "distractors", "noul", "determinism")
 
 
-def _min_group(value):
+def _positive_int(value):
     try:
         size = int(value)
     except ValueError:
@@ -20,16 +20,6 @@ def _min_group(value):
     if size < 1:
         raise argparse.ArgumentTypeError("expected a positive integer")
     return size
-
-
-def _timeout(value):
-    try:
-        seconds = int(value)
-    except ValueError:
-        raise argparse.ArgumentTypeError("expected a positive integer") from None
-    if seconds < 1:
-        raise argparse.ArgumentTypeError("expected a positive integer")
-    return seconds
 
 
 def _coverage(value):
@@ -81,7 +71,7 @@ def main(argv=None):
     parser.add_argument("--model", default="jev-latest")
     parser.add_argument("--api-key", default="local")
     parser.add_argument("--workers", type=int, default=1)
-    parser.add_argument("--timeout", type=_timeout, default=120, help="seconds for each HTTP attempt (default: 120)")
+    parser.add_argument("--timeout", type=_positive_int, default=120, help="seconds for each HTTP attempt (default: 120)")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     e = sub.add_parser("eval", help="score a suite")
@@ -105,13 +95,15 @@ def main(argv=None):
     cmp = sub.add_parser("compare", help="paired difference of two decision files (b minus a) with 95%% intervals")
     cmp.add_argument("a")
     cmp.add_argument("b")
+    cmp.add_argument("--samples", type=_positive_int, metavar="N", default=2000, help="bootstrap draws (default: 2000)")
+    cmp.add_argument("--seed", type=int, metavar="S", default=0, help="bootstrap random seed (default: 0)")
 
     c = sub.add_parser("calibrate", help="fit temperatures on a held-out suite")
     c.add_argument("suite")
     c.add_argument("--limit", type=int, default=0)
     c.add_argument("--out", default="calibration.json")
     c.add_argument(
-        "--min-group", type=_min_group, metavar="N",
+        "--min-group", type=_positive_int, metavar="N",
         help="minimum decisions per group for temperatures and conformal thresholds (default: 150)",
     )
     c.add_argument(
@@ -129,7 +121,8 @@ def main(argv=None):
         from .compare import compare, load
 
         try:
-            print(json.dumps(compare(load(args.a), load(args.b)), indent=2))
+            result = compare(load(args.a), load(args.b), n=args.samples, seed=args.seed)
+            print(json.dumps(result, indent=2))
         except ValueError as exc:
             print(f"jevoss: {exc}", file=sys.stderr)
             sys.exit(2)

@@ -1,6 +1,6 @@
 ---
 description: JevOss evaluates Jev-compatible decision models for accuracy, probability calibration, stability, and known behavioral weaknesses.
-lastmod: 2026-12-25
+lastmod: 2026-12-26
 ---
 
 # JevOss
@@ -27,6 +27,10 @@ jevoss --endpoint http://127.0.0.1:8000 probe typed-decisions --limit 100
 | `jevoss calibrate <suite>` | Which temperature fixes its confidence on my data, and what threshold gives 90% coverage sets? |
 | `jevoss ask recipes/support_routing.json` | What does it decide for this one request? |
 | `jevoss compare <a> <b>` | How does file B compare to file A? Reports B minus A with 95% intervals; works offline without a server. |
+
+## Reproduce a comparison
+
+`jevoss compare a.jsonl b.jsonl --samples 500 --seed 7` draws 500 bootstrap samples for each of accuracy, Brier score, NLL and ECE. The JSON report records both `samples` and `seed` so you can repeat the comparison with the same files. By default, the command uses 2,000 samples and seed 0. The sample count must be a positive integer.
 
 ## Why it exists
 
