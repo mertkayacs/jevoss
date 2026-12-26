@@ -77,6 +77,7 @@ def main(argv=None):
     e.add_argument("--limit", type=int, default=0)
     e.add_argument("--reasoning", choices=["off", "on", "auto"], default="off")
     e.add_argument("--out", default="")
+    e.add_argument("--responses-out", default="", help="also write one raw audit row per item as JSONL to this file")
 
     pr = sub.add_parser("probe", help="robustness probes on a suite")
     pr.add_argument("suite")
@@ -144,6 +145,9 @@ def main(argv=None):
         print(report.table([res]))
         if args.out:
             report.dump(args.out, res)
+        if args.responses_out:
+            with open(args.responses_out, "w", encoding="utf-8") as fh:
+                fh.writelines(json.dumps(row, ensure_ascii=False) + "\n" for row in raw)
     elif args.cmd == "probe":
         fns = {
             "permutation": lambda: probes.probe_permutations(items, predict, workers=args.workers),
