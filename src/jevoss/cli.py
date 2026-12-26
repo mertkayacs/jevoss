@@ -128,7 +128,7 @@ def main(argv=None):
         import os
 
         if os.path.exists(args.request):
-            with open(args.request) as fh:
+            with open(args.request, encoding="utf-8") as fh:
                 request = json.load(fh)
         else:
             request = json.loads(args.request)
