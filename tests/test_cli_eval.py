@@ -247,3 +247,45 @@ def test_eval_without_decisions_out_keeps_table_and_out_unchanged(capture, tmp_p
     cli.main(["eval", suite, "--out", str(with_dec), "--decisions-out", str(tmp_path / "run.jsonl")])
     assert capsys.readouterr().out == table
     assert with_dec.read_text(encoding="utf-8") == plain.read_text(encoding="utf-8")
+
+
+def test_eval_breakdown_prints_one_row_per_type_and_language(tmp_path: Path, monkeypatch, capsys) -> None:
+    suite = tmp_path / "mixed.jsonl"
+    items = [
+        {"id": "i1", "lang": "en", "state": "alpha", "questions": {"q1": {"type": "choice", "criteria": {"a": "A", "b": "B"}}}, "targets": {"q1": {"label": "a"}}},
+        {"id": "i2", "lang": "tr", "state": "beta", "questions": {"q1": {"type": "noul", "prompt": "Is this beta?"}}, "targets": {"q1": {"label": "yes"}}},
+    ]
+    suite.write_text("".join(json.dumps(x) + "\n" for x in items), encoding="utf-8")
+    answers = {"alpha": {"probabilities": {"a": 0.8, "b": 0.2}}, "beta": {"noul": 0.4}}
+    monkeypatch.setattr(cli, "http_predictor", lambda *a, **kw: lambda req: {"answers": {"q1": answers[req["state"]]}})
+    by_type = """
+| type | n | accuracy | brier | ece | kl_to_gold | auroc |
+|---|---|---|---|---|---|---|
+| choice | 1 | 1.000 | 0.080 | 0.200 | - | - |
+| noul | 1 | 0.000 | 0.720 | 0.600 | - | - |
+"""
+    by_lang = """
+| lang | n | accuracy | brier | ece | kl_to_gold | auroc |
+|---|---|---|---|---|---|---|
+| en | 1 | 1.000 | 0.080 | 0.200 | - | - |
+| tr | 1 | 0.000 | 0.720 | 0.600 | - | - |
+"""
+
+    cli.main(["eval", str(suite)])
+    overall = capsys.readouterr().out
+    assert len(overall.splitlines()) == 3
+
+    cli.main(["eval", str(suite), "--breakdown", "type"])
+    assert capsys.readouterr().out == overall + by_type
+    cli.main(["eval", str(suite), "--breakdown", "lang", "--breakdown", "type"])
+    assert capsys.readouterr().out == overall + by_lang + by_type
+
+
+def test_eval_breakdown_without_answers_renders_dashes(tmp_path: Path, monkeypatch, capsys) -> None:
+    def failing_predict(req):
+        raise RuntimeError("down")
+
+    monkeypatch.setattr(cli, "http_predictor", lambda *a, **kw: failing_predict)
+    cli.main(["eval", str(_write_suite(tmp_path)), "--breakdown", "type"])
+
+    assert capsys.readouterr().out.splitlines()[-1] == "| - | 0 | - | - | - | - | - |"

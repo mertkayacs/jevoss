@@ -34,15 +34,29 @@ def result(ds: Sequence[Decision], *, suite: str, model: str, extra: dict | None
     }
 
 
-def table(results: Sequence[dict], metrics=("accuracy", "brier", "ece", "kl_to_gold", "auroc")) -> str:
+METRICS = ("accuracy", "brier", "ece", "kl_to_gold", "auroc")
+
+
+def _cells(summary: dict, metrics) -> str:
+    return " | ".join("-" if summary.get(m) is None else f"{summary[m]:.3f}" for m in metrics)
+
+
+def table(results: Sequence[dict], metrics=METRICS) -> str:
     """Markdown table, one row per (model, suite)."""
     head = "| model | suite | n | errors | " + " | ".join(metrics) + " |"
     rows = [head, "|" + "---|" * (4 + len(metrics))]
     for r in results:
         o = r["overall"]
         errors = r.get("errors", 0) or 0
-        cells = ["-" if o.get(m) is None else f"{o[m]:.3f}" for m in metrics]
-        rows.append(f"| {r['model']} | {r['suite']} | {o['n']} | {errors} | " + " | ".join(cells) + " |")
+        rows.append(f"| {r['model']} | {r['suite']} | {o['n']} | {errors} | {_cells(o, metrics)} |")
+    return "\n".join(rows)
+
+
+def breakdown_table(res: dict, by: str, metrics=METRICS) -> str:
+    """Markdown table of one result, one row per question type or language."""
+    rows = [f"| {by} | n | " + " | ".join(metrics) + " |", "|" + "---|" * (2 + len(metrics))]
+    groups = res[f"by_{by}"] or {"-": summarize([])}
+    rows += [f"| {name or '-'} | {o['n']} | {_cells(o, metrics)} |" for name, o in groups.items()]
     return "\n".join(rows)
 
 

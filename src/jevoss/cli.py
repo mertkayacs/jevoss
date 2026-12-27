@@ -78,6 +78,10 @@ def main(argv=None):
     e.add_argument("suite", help=f"one of {sorted(suites.registry())} or a canonical .jsonl file")
     e.add_argument("--limit", type=int, default=0)
     e.add_argument("--reasoning", choices=["off", "on", "auto"], default="off")
+    e.add_argument(
+        "--breakdown", choices=["type", "lang"], action="append", default=[],
+        help="also print metrics grouped by question type or language (repeatable)",
+    )
     e.add_argument("--out", default="")
     e.add_argument("--responses-out", default="", help="also write one raw audit row per item as JSONL to this file")
     e.add_argument("--decisions-out", default="", help="also write one decision record per answered question as JSONL for compare")
@@ -152,6 +156,8 @@ def main(argv=None):
         decisions, raw = run(items, predict, extra=extra, workers=args.workers, on_error="record")
         res = report.result(decisions, suite=args.suite, model=args.model, extra={"errors": sum(1 for r in raw if r["error"]), "reasoning": args.reasoning})
         print(report.table([res]))
+        for key in dict.fromkeys(args.breakdown):
+            print("\n" + report.breakdown_table(res, key))
         if args.out:
             report.dump(args.out, res)
         if args.responses_out:
