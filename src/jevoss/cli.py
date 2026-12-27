@@ -120,6 +120,8 @@ def main(argv=None):
     )
 
     args = parser.parse_args(argv)
+    if getattr(args, "limit", 0) < 0:
+        parser.error("--limit must be a non-negative integer")
     if hasattr(args, "suite") and not args.suite.endswith(".jsonl"):
         registered = suites.registry()
         if args.suite not in registered:

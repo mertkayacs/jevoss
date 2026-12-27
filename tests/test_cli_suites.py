@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from jevoss import suites
+from jevoss import cli, suites
 from jevoss.cli import _items
 
 
@@ -12,6 +12,16 @@ class Args:
     def __init__(self, suite, limit=0):
         self.suite = suite
         self.limit = limit
+
+
+@pytest.mark.parametrize("command", ["eval", "probe", "calibrate"])
+def test_negative_limit_fails_before_loading_the_suite(command, monkeypatch, capsys):
+    monkeypatch.setattr(cli, "http_predictor", lambda *a, **kw: pytest.fail("unexpected predictor"))
+    with pytest.raises(SystemExit) as exc:
+        cli.main([command, "missing.jsonl", "--limit", "-1"])
+
+    assert exc.value.code == 2
+    assert "--limit" in capsys.readouterr().err.splitlines()[-1]
 
 
 @pytest.mark.parametrize(
