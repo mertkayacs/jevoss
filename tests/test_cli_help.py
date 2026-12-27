@@ -53,6 +53,23 @@ def _write_one_item_suite(tmp_path):
     return path
 
 
+@pytest.mark.parametrize("value", ["0", "-1", "1.5", "abc"])
+@pytest.mark.parametrize("argv", [
+    ["eval", "missing.jsonl"],
+    ["probe", "missing.jsonl"],
+    ["calibrate", "missing.jsonl"],
+    ["ask", "{}"],
+    ["compare", "a.jsonl", "b.jsonl"],
+])
+def test_invalid_workers_fail_before_command_dispatch(value, argv, monkeypatch, capsys):
+    monkeypatch.setattr("jevoss.cli.http_predictor", lambda *a, **kw: pytest.fail("unexpected predictor"))
+    with pytest.raises(SystemExit) as exc:
+        main(["--workers", value, *argv])
+
+    assert exc.value.code == 2
+    assert "argument --workers:" in capsys.readouterr().err
+
+
 def test_timeout_is_passed_to_http_predictor(tmp_path, monkeypatch):
     from jevoss import cli
 

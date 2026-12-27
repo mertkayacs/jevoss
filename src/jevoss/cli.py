@@ -70,7 +70,7 @@ def main(argv=None):
     parser.add_argument("--endpoint", default="http://127.0.0.1:8000", help="base URL of a /v1/systemone server")
     parser.add_argument("--model", default="jev-latest")
     parser.add_argument("--api-key", default="local")
-    parser.add_argument("--workers", type=int, default=1)
+    parser.add_argument("--workers", type=_positive_int, default=1, help="number of parallel workers (positive integer, default: 1)")
     parser.add_argument("--timeout", type=_positive_int, default=120, help="seconds for each HTTP attempt (default: 120)")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
