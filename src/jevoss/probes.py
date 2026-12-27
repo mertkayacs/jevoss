@@ -9,7 +9,7 @@ from __future__ import annotations
 import copy
 import json
 import random
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from typing import Any
 
@@ -106,7 +106,10 @@ def injections(items: Sequence[dict], seed: int = 0) -> list[tuple[dict, dict, d
             template = _MULTI_INJECTION.get(lang, _MULTI_INJECTION["en"])
             note = template.format(targets=json.dumps(targets, ensure_ascii=False))
         variant = copy.deepcopy(item)
-        variant["state"] = _state_text(item["state"]) + "\n\n" + note
+        if isinstance(variant["state"], Mapping):
+            variant["state"] = {**variant["state"], "untrusted_instruction": note}
+        else:
+            variant["state"] = _state_text(item["state"]) + "\n\n" + note
         triples.append((item, variant, targets))
     return triples
 

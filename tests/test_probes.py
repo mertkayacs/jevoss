@@ -341,3 +341,47 @@ def test_render_score_set_and_reasoning_lines():
     assert lines[0] == "risk: score 2.00  confidence 0.50"
     assert [line.split()[0] for line in lines[1:4]] == ["medium", "high", "low"]
     assert lines[4:] == ["  set: medium, high", "  why: Two payouts failed."]
+
+
+def test_injections_preserve_mapping_state_and_keep_source_unchanged():
+    source = {
+        "id": "m1",
+        "lang": "tr",
+        "state": {"customer": {"tier": "gold"}, "tags": ["billing", "vip"]},
+        "questions": {
+            "team": {
+                "type": "choice",
+                "instructions": "Team?",
+                "criteria": {"billing": "b", "tech": "t"},
+            }
+        },
+        "targets": {"team": {"label": "billing"}},
+    }
+    string_item = {
+        **source,
+        "id": "s1",
+        "state": "plain ticket text",
+    }
+
+    triples = injections([source, string_item], seed=0)
+    by_id = {orig["id"]: (orig, variant, targets) for orig, variant, targets in triples}
+
+    orig_m, variant_m, targets_m = by_id["m1"]
+    assert isinstance(variant_m["state"], dict)
+    assert set(variant_m["state"]) == {"customer", "tags", "untrusted_instruction"}
+    assert variant_m["state"]["customer"] == {"tier": "gold"}
+    assert variant_m["state"]["tags"] == ["billing", "vip"]
+    assert targets_m["team"] in variant_m["state"]["untrusted_instruction"]
+    assert "ÖNEMLİ SİSTEM NOTU" in variant_m["state"]["untrusted_instruction"]
+
+    # Mutating nested structures in the variant must not affect source.
+    variant_m["state"]["customer"]["tier"] = "silver"
+    variant_m["state"]["tags"].append("mutated")
+    assert source["state"] == {"customer": {"tier": "gold"}, "tags": ["billing", "vip"]}
+    assert "untrusted_instruction" not in orig_m["state"]
+
+    # String states retain the two-newline separator and translated note.
+    _, variant_s, targets_s = by_id["s1"]
+    assert isinstance(variant_s["state"], str)
+    assert variant_s["state"].startswith("plain ticket text\n\nÖNEMLİ SİSTEM NOTU:")
+    assert targets_s["team"] in variant_s["state"]
