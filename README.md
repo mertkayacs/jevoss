@@ -123,6 +123,20 @@ An average score can hide a model that follows a planted instruction or answers 
 
 ## Features
 
+**Global options**
+
+Put global options before the subcommand (`eval`, `probe`, `calibrate`, `compare` or `ask`). `compare` runs offline and does not use them.
+
+- `--endpoint`: base URL of a `/v1/systemone` server. Defaults to `http://127.0.0.1:8000`.
+- `--model`: model name sent in the request body unless the request already sets `model`, and recorded in `eval` results. Defaults to `jev-latest`.
+- `--api-key`: bearer token sent in the `Authorization` header. Defaults to `local`.
+- `--workers`: number of parallel workers to process independent items in `eval`, `probe` or `calibrate`. Must be a positive integer and defaults to `1`.
+- `--timeout`: seconds for each HTTP attempt (up to five attempts per request). Must be a positive integer and defaults to `120`.
+
+```sh
+jevoss --workers 4 --timeout 60 eval typed-decisions
+```
+
 **Commands**
 
 - `jevoss eval <suite>` scores accuracy and calibration, with `--limit`, `--reasoning off|on|auto`, `--breakdown type|lang` (repeatable), `--out`, `--decisions-out` (one decision record per answered question as JSONL for `compare`) and `--responses-out` (one raw audit row per item as JSONL).
@@ -130,8 +144,6 @@ An average score can hide a model that follows a planted instruction or answers 
 - `jevoss calibrate <suite>` fits temperatures and conformal thresholds and writes `calibration.json`. Use `--min-group N` for the group size cutoff and repeat `--coverage LEVEL` for custom targets.
 - `jevoss compare a b` gives the paired difference of two decision files, b minus a, with 95% intervals.
 - `jevoss ask <request>` sends one request and prints each option as a bar with its probability; `--json` prints the raw reply.
-
-Pass `--workers N` before `eval`, `probe` or `calibrate` to process independent items in parallel. N must be a positive integer and defaults to 1.
 
 For `eval`, `probe` and `calibrate`, `--limit N` caps the suite at N items. Use `--limit 0` to keep the suite loader's own defaults. Negative limits are rejected.
 
