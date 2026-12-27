@@ -1,4 +1,4 @@
-import jevoss.suites as suites
+from jevoss import suites
 
 
 def test_jevbench_normalizes_noul_and_choice_rows(monkeypatch):
