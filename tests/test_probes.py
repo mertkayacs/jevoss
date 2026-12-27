@@ -254,6 +254,31 @@ def test_determinism_uses_workers_for_items_and_keeps_repeats_grouped(workers):
         assert len(set(item_calls)) == 1
 
 
+@pytest.mark.parametrize(
+    "team_target, expect_abstain",
+    [
+        ({"label": "unknown"}, True),
+        ({"label": "billing", "dist": {"billing": 0.7, "unknown": 0.3}}, True),
+        ({"label": "billing"}, False),
+    ],
+)
+def test_determinism_sets_abstain_from_needs_unknown(team_target, expect_abstain):
+    item = {**ITEMS[0], "targets": {**ITEMS[0]["targets"], "team": team_target}}
+    captured = []
+
+    def predict(request):
+        captured.append(dict(request))
+        return positional(request)
+
+    probe_determinism([item], predict, repeats=3)
+    assert len(captured) == 3
+    if expect_abstain:
+        assert all(req.get("abstain") is True for req in captured)
+    else:
+        assert all("abstain" not in req for req in captured)
+    assert "abstain" not in item
+
+
 def test_render_keeps_full_option_keys_in_probability_order():
     from jevoss.cli import render
 
