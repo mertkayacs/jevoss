@@ -139,7 +139,7 @@ def probe_permutations(items, predict: Predictor, k: int = 2, workers: int = 1) 
         flips += a.pred != b.pred
         tv += _tv(a.probs, [b.probs[b.values.index(v)] for v in a.values])
         n += 1
-    return {"probe": "permutation", "decisions": n, "flip_rate": flips / max(n, 1), "mean_tv": tv / max(n, 1)}
+    return {"probe": "permutation", "decisions": n, "permutations": k, "flip_rate": flips / max(n, 1), "mean_tv": tv / max(n, 1)}
 
 
 def probe_distractors(items, predict: Predictor, words: int = 600, workers: int = 1) -> dict:

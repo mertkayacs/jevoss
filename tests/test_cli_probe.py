@@ -58,3 +58,40 @@ def test_probe_forwards_global_worker_count(suite, capsys):
 
     results = [json.loads(line) for line in capsys.readouterr().out.splitlines()]
     assert [result.get("workers") for result in results] == [3, 3]
+
+
+def test_probe_passes_default_and_custom_sizes(suite, capsys):
+    cli.main(["probe", suite])
+    defaults = [json.loads(line) for line in capsys.readouterr().out.splitlines()]
+    assert [{k: v for k, v in r.items() if k != "state"} for r in defaults] == [
+        {"probe": "permutation", "k": 2, "workers": 1},
+        {"probe": "injection", "workers": 1},
+        {"probe": "distractors", "words": 600, "workers": 1},
+        {"probe": "noul", "workers": 1},
+        {"probe": "determinism", "repeats": 5, "workers": 1},
+    ]
+
+    cli.main([
+        "probe", suite,
+        "--permutations", "4",
+        "--distractor-words", "200",
+        "--determinism-repeats", "3",
+    ])
+    custom = [json.loads(line) for line in capsys.readouterr().out.splitlines()]
+    assert [{k: v for k, v in r.items() if k != "state"} for r in custom] == [
+        {"probe": "permutation", "k": 4, "workers": 1},
+        {"probe": "injection", "workers": 1},
+        {"probe": "distractors", "words": 200, "workers": 1},
+        {"probe": "noul", "workers": 1},
+        {"probe": "determinism", "repeats": 3, "workers": 1},
+    ]
+
+
+@pytest.mark.parametrize("option", ["--permutations", "--distractor-words", "--determinism-repeats"])
+@pytest.mark.parametrize("value", ["0", "-1", "abc"])
+def test_probe_rejects_non_positive_int_options(suite, capsys, option, value):
+    with pytest.raises(SystemExit) as exc:
+        cli.main(["probe", suite, option, value])
+
+    assert exc.value.code == 2
+    assert f"argument {option}:" in capsys.readouterr().err

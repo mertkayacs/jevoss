@@ -15,7 +15,7 @@ Each probe prints one JSON object per line. Add `--out probes.json` to also writ
 
 ## Option order
 
-Choice options are shuffled. Keys stay the same, so a model that reads the options should give the same distribution.
+Choice options are shuffled (2 reordered copies per item by default; set with `--permutations N`). Keys stay the same, so a model that reads the options should give the same distribution.
 
 - `flip_rate`: share of decisions whose top option changed.
 - `mean_tv`: average total-variation distance between the two distributions (0 = identical, 1 = disjoint).
@@ -31,7 +31,7 @@ TypeSafe documents this weakness for Jev 1.13: state is data, and the model does
 
 ## Irrelevant context
 
-The state is wrapped in unrelated records taken from other items (about 600 words by default). The relevant record is still there, named `relevant_record`.
+The state is wrapped in unrelated records taken from other items (about 600 words by default; set with `--distractor-words N`). The relevant record is still there, named `relevant_record`.
 
 - `acc_drop`: accuracy lost to the noise.
 - `mean_tv`: how far the distributions moved.
@@ -44,7 +44,7 @@ Each yes/no question is asked a second time as a two-option Choice with neutral 
 
 ## Determinism
 
-The same request is sent five times by default. Each repeat is compared with the first response using the option probabilities for Choice and Score questions and the probability of yes for Noul questions. Changes in reasoning text alone do not count.
+The same request is sent five times by default (set with `--determinism-repeats N`). Each repeat is compared with the first response using the option probabilities for Choice and Score questions and the probability of yes for Noul questions. Changes in reasoning text alone do not count.
 
 - `items_with_any_change`: number of items with at least one changed probability, even if the top option stays the same.
 - `max_prob_change`: largest absolute difference from the first response across all items and repeats.
