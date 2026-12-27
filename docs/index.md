@@ -30,6 +30,8 @@ jevoss --endpoint http://127.0.0.1:8000 probe typed-decisions --limit 100
 
 ## Reproduce a comparison
 
+The command pairs decisions by `(item, field)` and ignores keys found in only one file. Each pair must have the same `kind`, `lang`, `gold` and set of options (`values`). Option order, probabilities and tags can differ. If a pair is incompatible, the command exits with status 2 and names the first such pair in file B and the fields that differ.
+
 `jevoss compare a.jsonl b.jsonl --samples 500 --seed 7` draws 500 bootstrap samples for each of accuracy, Brier score, NLL and ECE. The JSON report records both `samples` and `seed` so you can repeat the comparison with the same files. By default, the command uses 2,000 samples and seed 0. The sample count must be a positive integer.
 
 ## Why it exists

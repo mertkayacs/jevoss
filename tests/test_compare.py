@@ -1,4 +1,5 @@
 import json
+from dataclasses import replace
 
 import pytest
 
@@ -26,6 +27,36 @@ def test_compare_no_overlap_exits_with_code_2(tmp_path, capsys):
         main(["compare", str(tmp_path / "a.jsonl"), str(tmp_path / "b.jsonl")])
     assert exc.value.code == 2
     assert "share no decisions in common" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("field, value", [("kind", "score"), ("lang", "en"), ("gold", "y"), ("values", ("x", "z"))])
+def test_compare_rejects_each_incompatible_field(field, value):
+    row = Decision("1", "q", "choice", "tr", ("x", "y"), (0.4, 0.6), "x")
+    with pytest.raises(ValueError, match=field):
+        compare([row], [replace(row, **{field: value})], n=10)
+
+
+def test_compare_reports_first_incompatible_pair_before_scoring(tmp_path, capsys):
+    row = Decision("item-7", "answer", "choice", "tr", ("x", "y"), (0.4, 0.6), "x")
+    other = replace(row, item="item-2")
+    left, right = tmp_path / "a.jsonl", tmp_path / "b.jsonl"
+    dump(left, [other, row])
+    dump(right, [replace(row, kind="score", lang="en", gold="z", values=("x", "z")), replace(other, lang="en")])
+
+    with pytest.raises(SystemExit) as exc:
+        main(["compare", str(left), str(right), "--samples", "10"])
+    output = capsys.readouterr()
+    assert exc.value.code == 2 and not output.out
+    assert all(part in output.err for part in ("item-7", "answer", "kind", "lang", "gold", "values"))
+    assert "item-2" not in output.err and "Traceback" not in output.err
+
+
+def test_compare_allows_reordered_options_and_different_predictions_and_tags():
+    row = Decision("1", "q", "choice", "tr", ("x", "y"), (0.4, 0.6), "x")
+    candidate = replace(row, values=("y", "x"), probs=(0.1, 0.9), tags=("new",))
+    result = compare([row, replace(row, field="other")], [replace(row, item="2"), candidate], n=10)
+    assert result["paired_decisions"] == 1
+    assert result["accuracy"]["diff"] == 1.0
 
 
 @pytest.mark.parametrize("args, samples, seed", [([], 2000, 0), (["--samples", "500", "--seed", "7"], 500, 7)])
