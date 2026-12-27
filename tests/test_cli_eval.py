@@ -33,11 +33,12 @@ def _ok_reply() -> dict:
     return {"answers": {"q1": {"noul": 0.9}}}
 
 
-def test_eval_table_shows_zero_errors(tmp_path: Path, monkeypatch, capsys) -> None:
+@pytest.mark.parametrize("limit_args", [[], ["--limit", "0"]])
+def test_eval_table_shows_zero_errors(tmp_path: Path, monkeypatch, capsys, limit_args) -> None:
     suite = _write_suite(tmp_path)
     monkeypatch.setattr(cli, "http_predictor", lambda *a, **kw: lambda req: _ok_reply())
 
-    cli.main(["eval", str(suite)])
+    cli.main(["eval", str(suite), *limit_args])
     out = capsys.readouterr().out
     assert "| model | suite | n | errors |" in out
     assert f"| {suite} | 2 | 0 |" in out

@@ -131,6 +131,8 @@ An average score can hide a model that follows a planted instruction or answers 
 - `jevoss compare a b` gives the paired difference of two decision files, b minus a, with 95% intervals.
 - `jevoss ask <request>` sends one request and prints each option as a bar with its probability; `--json` prints the raw reply.
 
+For `eval`, `probe` and `calibrate`, `--limit N` caps the suite at N items. Use `--limit 0` to keep the suite loader's own defaults. Negative limits are rejected.
+
 **Probes**
 
 - Option order: shuffles the options of every Choice with at least three options and counts top-answer flips.
