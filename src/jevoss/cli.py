@@ -85,6 +85,9 @@ def main(argv=None):
     pr.add_argument("suite")
     pr.add_argument("--limit", type=int, default=100)
     pr.add_argument("--probes", nargs="+", choices=PROBES, default=list(PROBES))
+    pr.add_argument("--permutations", type=_positive_int, metavar="N", default=2, help="reordered copies per item (default: 2)")
+    pr.add_argument("--distractor-words", type=_positive_int, metavar="N", default=600, help="approximate words of unrelated text (default: 600)")
+    pr.add_argument("--determinism-repeats", type=_positive_int, metavar="N", default=5, help="repeated sends per item (default: 5)")
     pr.add_argument("--out", default="", help="also write the results as one JSON array to this file")
 
     a = sub.add_parser("ask", help="send one request (JSON file or string) and print the answers")
@@ -155,11 +158,11 @@ def main(argv=None):
                 fh.writelines(json.dumps(row, ensure_ascii=False) + "\n" for row in raw)
     elif args.cmd == "probe":
         fns = {
-            "permutation": lambda: probes.probe_permutations(items, predict, workers=args.workers),
+            "permutation": lambda: probes.probe_permutations(items, predict, k=args.permutations, workers=args.workers),
             "injection": lambda: probes.probe_injections(items, predict, workers=args.workers),
-            "distractors": lambda: probes.probe_distractors(items, predict, workers=args.workers),
+            "distractors": lambda: probes.probe_distractors(items, predict, words=args.distractor_words, workers=args.workers),
             "noul": lambda: probes.probe_noul_twins(items, predict, workers=args.workers),
-            "determinism": lambda: probes.probe_determinism(items[:20], predict, workers=args.workers),
+            "determinism": lambda: probes.probe_determinism(items[:20], predict, repeats=args.determinism_repeats, workers=args.workers),
         }
         results = []
         for name in args.probes:

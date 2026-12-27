@@ -45,7 +45,7 @@ def positional(request):
 
 def test_permutation_probe_catches_position_bias():
     result = probe_permutations(ITEMS, positional, k=3)
-    assert result["flip_rate"] > 0.3 and result["mean_tv"] > 0.1
+    assert result["permutations"] == 3 and result["flip_rate"] > 0.3 and result["mean_tv"] > 0.1
 
 
 def test_permutations_keep_keys():
