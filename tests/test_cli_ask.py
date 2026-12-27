@@ -1,13 +1,12 @@
 from __future__ import annotations
 
+import io
 import json
 from pathlib import Path
 
 import pytest
 
 from jevoss import cli
-
-import io
 
 REQUEST = {
     "state": {"text": "Müşteri iade istiyor, größere Größe gewünscht."},

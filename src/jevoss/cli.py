@@ -141,9 +141,9 @@ def main(argv=None):
                 request = json.loads(args.request)
 
             if not isinstance(request, dict):
-                raise ValueError("request must be a JSON object")
+                raise TypeError("request must be a JSON object")
 
-        except (OSError, ValueError, UnicodeError) as exc:
+        except (OSError, ValueError, UnicodeError, TypeError) as exc:
             print(f"jevoss: {exc}", file=sys.stderr)
             sys.exit(2)
 
