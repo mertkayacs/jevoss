@@ -95,7 +95,7 @@ def main(argv=None):
     pr.add_argument("--determinism-repeats", type=_positive_int, metavar="N", default=5, help="repeated sends per item (default: 5)")
     pr.add_argument("--out", default="", help="also write the results as one JSON array to this file")
 
-    a = sub.add_parser("ask", help="send one request (JSON file or string) and print the answers")
+    a = sub.add_parser("ask", help="send one request (JSON file, string, or stdin) and print the answers")
     a.add_argument("request")
     a.add_argument("--reasoning", choices=["off", "on", "auto"], default=None)
     a.add_argument("--json", action="store_true", help="print the raw response")
@@ -141,13 +141,25 @@ def main(argv=None):
     if args.cmd == "ask":
         import os
 
-        if os.path.exists(args.request):
-            with open(args.request, encoding="utf-8") as fh:
-                request = json.load(fh)
-        else:
-            request = json.loads(args.request)
+        try:
+            if args.request == "-":
+                request = json.load(sys.stdin)
+            elif os.path.exists(args.request):
+                with open(args.request, encoding="utf-8") as fh:
+                    request = json.load(fh)
+            else:
+                request = json.loads(args.request)
+
+            if not isinstance(request, dict):
+                raise TypeError("request must be a JSON object")
+
+        except (OSError, ValueError, UnicodeError, TypeError) as exc:
+            print(f"jevoss: {exc}", file=sys.stderr)
+            sys.exit(2)
+
         if args.reasoning:
             request["reasoning"] = args.reasoning
+
         response = predict(request)
         print(json.dumps(response, ensure_ascii=False, indent=2) if args.json else render(response))
         return
