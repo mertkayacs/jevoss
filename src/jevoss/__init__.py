@@ -1,3 +1,3 @@
 """JevOss: an open playground for testing and improving Jev-type decision models."""
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
